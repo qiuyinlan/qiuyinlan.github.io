@@ -1,0 +1,1056 @@
+
+
+<!DOCTYPE html><html lang="zh-CN">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta>自动驾驶测试岗学习笔记：从用例设计到智驾场景实战 - hi,it's Qiu Yinlan!</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="前半部分是把通用测试岗的八股（用例设计、pytest、Git、CI/CD、Linux 排障）一次讲透，后半部分是智驾场景题（十字路口、长尾、ODD、无保护左转）。 配套阅读：自动驾驶：分级、感知、端到端与世界模型 —— 那篇讲”技术是什么”，这篇讲”怎么验证它对不对”。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="自动驾驶测试岗学习笔记：从用例设计到智驾场景实战" data-stellar-page-meta="">
+<meta property="og:url" content="https://qiuyinlan.github.io/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98/" data-stellar-page-meta="">
+<meta property="og:site_name" content="hi,it's Qiu Yinlan!" data-stellar-page-meta="">
+<meta property="og:description" content="前半部分是把通用测试岗的八股（用例设计、pytest、Git、CI/CD、Linux 排障）一次讲透，后半部分是智驾场景题（十字路口、长尾、ODD、无保护左转）。 配套阅读：自动驾驶：分级、感知、端到端与世界模型 —— 那篇讲”技术是什么”，这篇讲”怎么验证它对不对”。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="article:author" content="Qiu Yinlan" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-11-30T14:50:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-11-30T14:46:24.000Z" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta=""><meta name="twitter:title" content="自动驾驶测试岗学习笔记：从用例设计到智驾场景实战" data-stellar-page-meta="">
+  
+  
+  
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-11-30T22:50:00+08:00","dateModified":"2026-11-30T22:46:24+08:00","datePublished":"2026-11-30T22:50:00+08:00","description":"\n前半部分是把通用测试岗的八股（用例设计、pytest、Git、CI/CD、Linux 排障）一次讲透，后半部分是智驾场景题（十字路口、长尾、ODD、无保护左转）。\n配套阅读：自动驾驶：分级、感知、端到端与世界模型 —— 那篇讲”技术是什么”，这篇讲”怎么验证它对不对”。\n","headline":"自动驾驶测试岗学习笔记：从用例设计到智驾场景实战","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <link rel="stylesheet" href="/css/toc-float.css?v=20261117">
+<link rel="stylesheet" href="/css/card-style.css?v=20261117">
+
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar"><div class="site-workspace">
+<aside data-stellar-runtime-region id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail>
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="&#x2F;"><img no-lazy src="&#x2F;favicon.png" alt="" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="&#x2F;"><div class="brand-name">Qiu Yinlan</div><div class="brand-tagline cap">分享技术、生活和学习笔记</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"/><circle cx="14" cy="11" r="4"/></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail>
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="&#x2F;" title="近期发布" aria-current="page" style="--item-theme:#1BCDFC;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">近期发布</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;categories&#x2F;" title="分类" style="--item-theme:#FF6B6B;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><g fill="currentColor"><path d="M2 6.94975C2 6.06722 2 5.62595 2.06935 5.25839C2.37464 3.64031 3.64031 2.37464 5.25839 2.06935C5.62595 2 6.06722 2 6.94975 2C7.33642 2 7.52976 2 7.71557 2.01738C8.51665 2.09229 9.27652 2.40704 9.89594 2.92051C10.0396 3.03961 10.1763 3.17633 10.4497 3.44975L11 4C11.8158 4.81578 12.2237 5.22367 12.7121 5.49543C12.9804 5.64471 13.2651 5.7626 13.5604 5.84678C14.0979 6 14.6747 6 15.8284 6H16.2021C18.8345 6 20.1506 6 21.0062 6.76946C21.0849 6.84024 21.1598 6.91514 21.2305 6.99383C22 7.84935 22 9.16554 22 11.7979V14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14V6.94975Z" opacity=".5"/><path d="M20 6.23751C19.9992 5.94016 19.9949 5.76263 19.9746 5.60842C19.7974 4.26222 18.7381 3.2029 17.3919 3.02567C17.1969 3 16.9647 3 16.5003 3H9.98828C10.1042 3.10392 10.2347 3.23445 10.45 3.44975L11.0003 4C11.8161 4.81578 12.2239 5.22367 12.7124 5.49543C12.9807 5.64471 13.2653 5.7626 13.5606 5.84678C14.0982 6 14.675 6 15.8287 6H16.2024C17.9814 6 19.1593 6 20 6.23751Z"/><path fill-rule="evenodd" d="M12.25 10C12.25 9.58579 12.5858 9.25 13 9.25H18C18.4142 9.25 18.75 9.58579 18.75 10C18.75 10.4142 18.4142 10.75 18 10.75H13C12.5858 10.75 12.25 10.4142 12.25 10Z" clip-rule="evenodd"/></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分类</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;archives&#x2F;" title="归档" style="--item-theme:#7C4DFF;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><g fill="currentColor"><path d="M6.94028 2C7.35614 2 7.69326 2.32421 7.69326 2.72414V4.18487C8.36117 4.17241 9.10983 4.17241 9.95219 4.17241H13.9681C14.8104 4.17241 15.5591 4.17241 16.227 4.18487V2.72414C16.227 2.32421 16.5641 2 16.98 2C17.3958 2 17.733 2.32421 17.733 2.72414V4.24894C19.178 4.36022 20.1267 4.63333 20.8236 5.30359C21.5206 5.97385 21.8046 6.88616 21.9203 8.27586L22 9H2.92456H2V8.27586C2.11571 6.88616 2.3997 5.97385 3.09665 5.30359C3.79361 4.63333 4.74226 4.36022 6.1873 4.24894V2.72414C6.1873 2.32421 6.52442 2 6.94028 2Z"/><path d="M21.9995 14.0001V12.0001C21.9995 11.161 21.9963 9.66527 21.9834 9H2.00917C1.99626 9.66527 1.99953 11.161 1.99953 12.0001V14.0001C1.99953 17.7713 1.99953 19.6569 3.1711 20.8285C4.34267 22.0001 6.22829 22.0001 9.99953 22.0001H13.9995C17.7708 22.0001 19.6564 22.0001 20.828 20.8285C21.9995 19.6569 21.9995 17.7713 21.9995 14.0001Z" opacity=".5"/><path d="M18 17C18 17.5523 17.5523 18 17 18C16.4477 18 16 17.5523 16 17C16 16.4477 16.4477 16 17 16C17.5523 16 18 16.4477 18 17Z"/><path d="M18 13C18 13.5523 17.5523 14 17 14C16.4477 14 16 13.5523 16 13C16 12.4477 16.4477 12 17 12C17.5523 12 18 12.4477 18 13Z"/><path d="M13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16C12.5523 16 13 16.4477 13 17Z"/><path d="M13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.4477 11.4477 12 12 12C12.5523 12 13 12.4477 13 13Z"/><path d="M8 17C8 17.5523 7.55228 18 7 18C6.44772 18 6 17.5523 6 17C6 16.4477 6.44772 16 7 16C7.55228 16 8 16.4477 8 17Z"/><path d="M8 13C8 13.5523 7.55228 14 7 14C6.44772 14 6 13.5523 6 13C6 12.4477 6.44772 12 7 12C7.55228 12 8 12.4477 8 13Z"/></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">归档</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;about&#x2F;" title="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20" opacity=".5"/><path d="M12 6a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0 7.5c-3.04 0-5.5 1.57-5.5 3.5c0 .65.28 1.26.77 1.77A7.96 7.96 0 0 0 12 20.5a7.96 7.96 0 0 0 4.73-1.73c.49-.51.77-1.12.77-1.77c0-1.93-2.46-3.5-5.5-3.5"/></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;30&#x2F;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98&#x2F;" title="自动驾驶测试岗学习笔记：从用例设计到智驾场景实战">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">自</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">自动驾驶测试岗学习笔记：从用例设计到智驾场景实战</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;30&#x2F;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%20-%E5%88%86%E7%BA%A7%E6%84%9F%E7%9F%A5%E4%B8%8E%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%8A%80%E6%9C%AF%E5%85%A8%E8%A7%A3&#x2F;" title="自动驾驶：分级、感知、端到端与世界模型">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">自</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">自动驾驶：分级、感知、端到端与世界模型</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;20&#x2F;%E5%89%8D%E7%AB%AF%E9%9B%B6%E5%9F%BA%E7%A1%80%20-HTML-CSS-JS%20%E6%A0%B8%E5%BF%83%E7%9F%A5%E8%AF%86%E6%95%B4%E5%90%88&#x2F;" title="前端基础 HTML CSS JavaScript 学习">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">前</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">前端基础 HTML CSS JavaScript 学习</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;19&#x2F;IM%20%E9%A1%B9%E7%9B%AE%E6%9E%B6%E6%9E%84%E8%AF%A6%E8%A7%A3%20-5%20%E4%B8%AA%E6%9C%8D%E5%8A%A1%E6%80%8E%E4%B9%88%E5%8D%8F%E4%BD%9C&#x2F;" title="IM 项目架构详解：5 个服务怎么协作">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">I</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">IM 项目架构详解：5 个服务怎么协作</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;19&#x2F;Redis%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0&#x2F;" title="Redis 学习笔记">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">R</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Redis 学习笔记</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;08&#x2F;Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92&#x2F;" title="Agent 架构、Eino 内部机制与多 Agent 编排">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Agent 架构、Eino 内部机制与多 Agent 编排</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;16&#x2F;Pilot-%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1-Redis%20%E4%B8%8E%20MySQL%20%E5%86%B7%E7%83%AD%E5%88%86%E5%B1%82&#x2F;" title="Pilot 记忆系统设计：Redis 工作记忆与 MySQL 历史档案的冷热分层">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">P</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Pilot 记忆系统设计：Redis 工作记忆与 MySQL 历史档案的冷热分层</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;09&#x2F;pilot-%E7%9A%84%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7%E9%93%BE%E8%B7%AF-AI-Agent-%E4%B8%8D%E9%87%87%E9%9B%86%20-%20%E5%8F%AA%E6%9F%A5-Prometheus&#x2F;" title="pilot 的可观测性链路：AI Agent 不采集，只查 Prometheus">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">P</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">pilot 的可观测性链路：AI Agent 不采集，只查 Prometheus</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;09&#x2F;%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0-TCP%20%E5%8F%AF%E9%9D%A0%20-%20%E7%A0%81%E6%B5%81%E8%BE%B9%E7%95%8C%E4%B8%8E%20HTTPS%20%E5%8A%A0%E5%AF%86%E8%BE%B9%E7%95%8C&#x2F;" title="计算机网络学习笔记：TCP 可靠传输、字节流边界与 HTTPS 的加密边界">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">计</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">计算机网络学习笔记：TCP 可靠传输、字节流边界与 HTTPS 的加密边界</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;17&#x2F;MySQL-%E9%9B%B6%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8-%E4%BB%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E5%88%B0GROUP-BY&#x2F;" title="MySQL 零基础入门：从数据库到 GROUP BY">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">M</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">MySQL 零基础入门：从数据库到 GROUP BY</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail>
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;settings&#x2F;" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https:&#x2F;&#x2F;gcore.jsdelivr.net&#x2F;gh&#x2F;cdn-x&#x2F;placeholder@1.0.12&#x2F;avatar&#x2F;round&#x2F;3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"/><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"/></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"/><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"/></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%85%AB%E8%82%A1/">八股</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-30T14:50:00.000Z">2026-11-30</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-30T14:46:24.000Z">2026-11-30</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>自动驾驶测试岗学习笔记：从用例设计到智驾场景实战</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><blockquote>
+<p>前半部分是把通用测试岗的八股（用例设计、pytest、Git、CI/CD、Linux 排障）一次讲透，后半部分是智驾场景题（十字路口、长尾、ODD、无保护左转）。</p>
+<p>配套阅读：<a href="/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6-%E5%88%86%E7%BA%A7%E6%84%9F%E7%9F%A5%E4%B8%8E%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%8A%80%E6%9C%AF%E5%85%A8%E8%A7%A3/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>自动驾驶：分级、感知、端到端与世界模型</a> —— 那篇讲”技术是什么”，这篇讲”怎么验证它对不对”。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="一、测试理论与方法论"><a href="#一、测试理论与方法论" class="headerlink" title="一、测试理论与方法论"></a>一、测试理论与方法论</h2><h3 id="1-1-测试用例常用的设计方法"><a href="#1-1-测试用例常用的设计方法" class="headerlink" title="1.1 测试用例常用的设计方法"></a>1.1 测试用例常用的设计方法</h3><p><strong>核心结论</strong>：等价类划分、边界值分析、场景法、错误推测法、正交实验法。</p>
+<ul>
+<li><strong>等价类划分</strong>：把海量输入数据分成若干子集（有效等价类和无效等价类），从每个子集里挑一个代表值测试。比如输入框要求 1—100，测 50（有效）和 -5（无效）即可，不用测所有数字。</li>
+<li><strong>边界值分析</strong>：错误往往发生在边界上。针对 1—100，重点测 0、1、100、101。通常与等价类结合使用。</li>
+<li><strong>场景法</strong>：基于业务流程，分为”基本流”（Happy Path，一切顺利的主流程）和”备选流”。在软件测试的场景法中，**备选流（Alternative Flow）**指业务流程执行过程中，由于用户干预、特定条件触发或系统异常，导致流程偏离正常（基本流）路径的所有其他可能分支——可以把它看作基本流的”绕行道”或”支流”，涵盖除最顺利主流程之外的所有异常情况、错误操作和替代方案。</li>
+<li><strong>错误推测法</strong>：基于经验和直觉推测易错点，比如输入特殊字符、空值、超长字符串。</li>
+<li><strong>正交实验法</strong>：多参数组合时使用，利用正交表挑选有代表性的组合，减少用例数量但保证覆盖率。</li>
+</ul>
+<p>在实际工作中，我通常以<strong>场景法</strong>串联主流程，用<strong>等价类和边界值</strong>细化输入框，最后用<strong>错误推测</strong>补充异常场景。</p>
+<blockquote>
+<p>补充：上面五种是”必答款”，想拿满分的还可以再补三种。</p>
+<ul>
+<li><strong>判定表（Decision Table）</strong>：当业务逻辑是”多个条件的组合决定不同动作”时用它。比如”会员等级 × 是否有优惠券 × 是否包邮”三个条件八个组合，判定表能保证每个组合都不漏，且能自动发现”不可能出现的组合”（矛盾规则）。</li>
+<li><strong>因果图（Cause-Effect Graphing）</strong>：处理条件之间的<strong>约束关系</strong>（互斥、包含、唯一、要求、屏蔽）时用，本质是判定表的图形版，适合输入条件多、约束多的场景。</li>
+<li><strong>状态迁移法（State Transition）</strong>：被测对象的”状态”比”流程”更重要时用——订单状态机（待支付→已支付→已发货→已完成/已退款）、播放器的播放/暂停/停止、智驾的”接管/降级/退出”状态。画状态图，覆盖每条迁移边和每个非法迁移（比如”已完成”能不能直接跳到”待支付”），比流程法更严密。</li>
+</ul>
+<p>另外，一条正经的测试用例至少要有这几栏：<strong>用例 ID、标题、前置条件、操作步骤、预期结果、优先级、关联需求</strong>。面试让你”设计一组用例”，按这个结构清单式地说，比散文式描述专业得多。</p>
+</blockquote>
+<h3 id="1-2-等价类划分-vs-场景法：三个不同"><a href="#1-2-等价类划分-vs-场景法：三个不同" class="headerlink" title="1.2 等价类划分 vs 场景法：三个不同"></a>1.2 等价类划分 vs 场景法：三个不同</h3><p><strong>① 适用场景不同：输入范围大 vs 步骤次序明确</strong></p>
+<ul>
+<li><strong>等价类划分</strong>：适用于<strong>输入范围极大、需要抽样</strong>的场景。比如手机号、年龄、金额，数据量太大无法穷举，只能挑代表。</li>
+<li><strong>场景法</strong>：适用于<strong>步骤有严格先后次序</strong>的流程。比如电商的”下单 → 支付 → 发货”，不能没下单就直接发货。场景法就是用来验证这种”时序”和”状态流转”的。</li>
+</ul>
+<p><strong>② 发现缺陷的层级不同：局部逻辑 vs 系统级交互</strong></p>
+<ul>
+<li><strong>等价类划分</strong>：能发现<strong>局部逻辑缺陷</strong>。比如前端校验没做好，输入字母也能提交。</li>
+<li><strong>场景法</strong>：能发现<strong>系统级、交互级的缺陷</strong>。比如密码输对了（等价类通过）、金额也输对了（等价类通过），但系统扣了两次钱，或出钞后余额没减——这种 Bug 等价类绝对测不出来，只有把流程串起来（场景法）才能发现。</li>
+</ul>
+<p><strong>③ 实际工作中如何结合”备选流”与”等价类”</strong></p>
+<p>这两种方法的配合是<strong>双向交织</strong>的，完整步骤如下：</p>
+<ul>
+<li><strong>第一步：用等价类”填坑”（定义节点数据）</strong>。在场景法的每一个节点上，用等价类设计具体测试数据。比如场景法走到”输入金额”这一步，用等价类决定输入”100（有效）”还是”-50（无效）”。</li>
+<li><strong>第二步：用场景法”串线”（串联基本流）</strong>。把各节点用<strong>基本流</strong>串起来，形成完整的正向用例，确保核心业务跑通。</li>
+<li><strong>第三步：用等价类触发”备选流”（异常分支覆盖）</strong>。这是最关键的一步：把第一步设计的<strong>无效等价类数据</strong>（如 -50）代入流程，<strong>故意触发备选流</strong>，然后验证系统是否按预期处理异常：<ul>
+<li><strong>验证重回机制</strong>：输入 -50，系统是否拦截并提示”金额非法”，然后允许重新输入 100 并成功取款？</li>
+<li><strong>验证终止机制</strong>：连续 3 次输入 -50，系统是否直接退出取款界面并退卡？</li>
+<li><strong>验证状态回滚</strong>：支付环节触发”余额不足”备选流时，系统是否正确释放了之前锁定的库存？</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>补充一句判断标准：<strong>“一个操作能不能被重复、被撤销、被中断”</strong> 是备选流设计的三把钥匙。ATM 取款的例子之所以经典，就是因为它恰好覆盖了”重回（可重试）、终止（不可重试）、回滚（要有补偿）”三种异常处理范式——面试时把这三个词说出来，比复述流程有力得多。</p>
+</blockquote>
+<h3 id="1-3-应该从哪些维度去考虑设计测试用例"><a href="#1-3-应该从哪些维度去考虑设计测试用例" class="headerlink" title="1.3 应该从哪些维度去考虑设计测试用例"></a>1.3 应该从哪些维度去考虑设计测试用例</h3><p><strong>核心结论</strong>：功能、性能、UI/交互、安全、兼容性、异常场景。</p>
+<ul>
+<li><strong>功能维度</strong>：正向流程（业务是否跑通）和反向流程（错误输入是否被拦截）。</li>
+<li><strong>性能维度</strong>：响应时间、并发处理能力、资源占用（CPU/内存）。</li>
+<li><strong>UI/交互</strong>：排版、颜色、字体、提示语是否友好、操作反馈（如点击按钮后的 Loading）。</li>
+<li><strong>安全维度</strong>：权限控制（越权访问）、SQL 注入、XSS 攻击、敏感数据加密传输。</li>
+<li><strong>兼容性</strong>：浏览器（Chrome/Firefox）、手机型号/系统版本、分辨率。</li>
+<li><strong>异常场景</strong>：弱网、断网、网络切换（WiFi 转 4G）、App 被杀后台、来电中断。</li>
+</ul>
+<blockquote>
+<p>补充：再往上抽象一层，其实是经典的 <strong>ISO/IEC 25010 质量模型</strong>——功能性、性能效率、兼容性、易用性、可靠性、安全性、可维护性、可移植性。你列的六个维度基本都能映射进去，面试时可以主动说”我这个分类是照着质量模型来的”，会显得不是背出来的。</p>
+<p>还有两个常被漏的维度：<strong>可访问性</strong>（色盲模式、字体放大、屏幕阅读器）和<strong>可维护性/可观测性</strong>（日志够不够排查问题、有没有埋点）。</p>
+</blockquote>
+<h3 id="1-4-如何保证测试用例的覆盖率"><a href="#1-4-如何保证测试用例的覆盖率" class="headerlink" title="1.4 如何保证测试用例的覆盖率"></a>1.4 如何保证测试用例的覆盖率</h3><p><strong>核心结论</strong>：需求映射 + 设计方法 + 代码覆盖率工具 + 交叉评审。这是一套<strong>从宏观到微观、从理论到工具</strong>的四步走防御体系。</p>
+<p><strong>① 需求追踪矩阵（宏观防漏：确保”该做的都做了”）</strong><br>好比考试前老师划了 10 个重点，你拿个本子勾一勾，确保每个重点都复习到、没漏掉。实际例子：产品经理说”用户下单需要扣减库存”，你在表格里写下这个需求，旁边备注”用例 ID 1001 已覆盖”；需求变了也能立刻找到是哪个用例要改。</p>
+<p><strong>② 科学设计（微观防漏：确保”每个功能点测得够细”）</strong><br>就是 1.1 里的<strong>等价类、边界值、场景法</strong>。光知道”要测下单”不够，得用科学方法把数据填满。实际例子：测”购买数量”输入框，不能只测输入 1，要用等价类测正常数字、用边界值测 0/-1/99999、用场景法测”库存不足时的下单”，这样输入数据才没有死角。</p>
+<p><strong>③ 代码覆盖率（底层防漏：确保”隐藏的角落也测到了”）</strong><br>测试人员以为自己测全了，但代码里可能有极其隐蔽的 <code>if-else</code> 逻辑（比如断网时的异常处理）你根本没执行过，这时需要 <strong>Jacoco</strong> 这种工具”照妖镜”一下。实际例子：Jacoco 在代码里偷偷插探针，测完生成报告，告诉你”第 50 行没执行过（标红）、第 60 行的 else 分支没测过（标黄）”，你就能精准补用例。</p>
+<p><strong>④ 交叉评审（人工防漏：确保”打破思维盲区”）</strong><br>一个人写用例思维容易固化（只想着正常买东西）。把用例拉给开发、产品看一眼，他们常能挑出你没想到的毛病。实际例子：开发说”你忘了测数据库连不上会报什么错吗”，产品说”你忘了测两张优惠券叠加会怎样吗”，从而补齐漏掉的场景。</p>
+<blockquote>
+<p>补充：代码覆盖率的”档位”要能说出来，这是被追问的高频点。</p>
+<ul>
+<li><strong>语句覆盖（Statement）</strong>：每行代码至少执行一次。最弱。</li>
+<li><strong>分支/判定覆盖（Branch/Decision）</strong>：每个 if 的真假两支都走到。</li>
+<li><strong>条件覆盖（Condition）</strong>：每个复合条件里的<strong>每个原子条件</strong>都取过真假。</li>
+<li><strong>路径覆盖（Path）</strong>：所有可能的执行路径都走一遍。最强，但组合爆炸，工程上做不到。</li>
+<li><strong>MC/DC（修正条件判定覆盖）</strong>：每个条件独立影响一次判定结果。航空（DO-178C）和汽车功能安全（ISO 26262）里是硬要求，也是覆盖率的”工业标准答案”。</li>
+</ul>
+<p>记住一个态度：<strong>覆盖率是”够不够”的下限指标，不是”好不好”的证明</strong>——覆盖率 100% 也只能说明代码跑到过，不能说明测对了（断言可能是错的）。面试能说出这句话，比报个数字强。</p>
+</blockquote>
+<h3 id="1-5-测试报告需要包含哪些核心内容"><a href="#1-5-测试报告需要包含哪些核心内容" class="headerlink" title="1.5 测试报告需要包含哪些核心内容"></a>1.5 测试报告需要包含哪些核心内容</h3><p><strong>核心结论</strong>：概述、环境、结论、执行情况、缺陷分析、风险建议。</p>
+<ul>
+<li><strong>测试概述</strong>：本次测试的目标、范围（测了什么，没测什么）。</li>
+<li><strong>测试环境</strong>：硬件配置、软件版本、数据库版本、网络环境。</li>
+<li><strong>测试结论</strong>：明确给出”通过””不通过”或”有条件通过”的结论。</li>
+<li><strong>用例执行</strong>：总数、通过数、失败数、阻塞数、通过率。</li>
+<li><strong>缺陷统计</strong>：按严重程度（致命/严重/一般/提示）和模块分布，分析缺陷修复率。</li>
+<li><strong>遗留风险</strong>：未修复 Bug 说明、测试未覆盖的风险点，以及对上线的建议。</li>
+</ul>
+<blockquote>
+<p>补充：测试报告的灵魂是**”结论先行”**。评审的人只看前 5 行——能不能上线、卡在哪、风险多大。所以最好的结构是：一句话结论 → 数据看板（用例数/通过率/缺陷分布）→ 遗留问题清单 → 建议动作。<strong>不要让人从第三页才开始找结论。</strong></p>
+<p>另外把”缺陷严重程度”和”优先级”分清楚：<strong>严重程度是技术影响</strong>（崩溃/数据错/界面丑），<strong>优先级是业务紧急度</strong>（这个功能明天就要上）。二者可以错位：一个错别字在首页 Banner 上是”轻微但高优”，一个偶发的内存泄漏在内测模块里是”严重但低优”。</p>
+</blockquote>
+<h3 id="1-6-测试左移与测试右移"><a href="#1-6-测试左移与测试右移" class="headerlink" title="1.6 测试左移与测试右移"></a>1.6 测试左移与测试右移</h3><p><strong>核心结论</strong>：左移是提前介入（需求/设计阶段，目的是”预防缺陷”），右移是线上监控（发布后，目的是”快速发现并响应线上问题”）。</p>
+<h4 id="测试左移（Shift-Left-Testing）：防患于未然"><a href="#测试左移（Shift-Left-Testing）：防患于未然" class="headerlink" title="测试左移（Shift-Left Testing）：防患于未然"></a>测试左移（Shift-Left Testing）：防患于未然</h4><ul>
+<li><strong>核心思想</strong>：把测试工作<strong>提前</strong>。不要等开发把代码全写完、提测了才开始测，而要在需求分析、设计甚至编码阶段就介入。</li>
+<li><strong>为什么要左移</strong>：① <strong>成本极低</strong>——需求阶段发现逻辑漏洞改几句话就行，等代码写完甚至上线了才发现，修复成本可能是前期的 10 到 100 倍；② <strong>避免返工</strong>——提前明确需求，避免开发做了一半发现方向错了。</li>
+<li><strong>具体怎么做</strong>：<ul>
+<li>参与需求评审：像”找茬”一样看产品文档，确认需求是否合理、有没有遗漏的异常场景。</li>
+<li>静态代码扫描：代码运行前用工具（如 SonarQube）扫描代码规范、潜在 Bug。</li>
+<li>推动单元测试：督促开发写好单元测试，或采用 TDD（测试驱动开发）模式。</li>
+<li>接口自动化前置：开发写代码时测试就根据接口文档写好脚本，代码一合并立刻跑测试。</li>
+</ul>
+</li>
+</ul>
+<h4 id="自动化脚本在”测试”中的角色（测试脚本）"><a href="#自动化脚本在”测试”中的角色（测试脚本）" class="headerlink" title="自动化脚本在”测试”中的角色（测试脚本）"></a>自动化脚本在”测试”中的角色（测试脚本）</h4><p>在软件测试中，自动化脚本是用来<strong>代替测试人员手动点击和输入</strong>的。</p>
+<ul>
+<li><strong>具体干嘛</strong>：模拟用户真实操作，比如自动打开网页、填账号密码、点击登录按钮，然后自动检查页面是否跳转成功。</li>
+<li><strong>核心价值</strong>：每次代码更新后，不需要再花几天几夜手动回归，只要跑一遍脚本，几分钟内就能知道核心功能有没有被改坏，极大提高测试效率和回归覆盖。</li>
+</ul>
+<h4 id="测试右移（Shift-Right-Testing）：实战见真章"><a href="#测试右移（Shift-Right-Testing）：实战见真章" class="headerlink" title="测试右移（Shift-Right Testing）：实战见真章"></a>测试右移（Shift-Right Testing）：实战见真章</h4><ul>
+<li><strong>核心思想</strong>：把测试工作<strong>延伸到线上</strong>。不要以为测试通过、版本上线了就万事大吉，要利用真实的用户环境和流量继续”测”。</li>
+<li><strong>为什么要右移</strong>：① <strong>环境差异</strong>——测试环境再模拟，也模拟不出线上几百万用户并发、各种奇葩手机型号、弱网等真实情况；② <strong>快速恢复</strong>——承认系统一定会出 Bug，重点在于如何<strong>第一时间发现</strong>并<strong>最小化影响</strong>。</li>
+<li><strong>具体怎么做</strong>：<ul>
+<li>灰度发布（金丝雀发布）：新版本先开放给 1% 用户，没问题再推 10%，最后全量。就算有 Bug 也只影响极少数人。</li>
+<li>线上监控与告警：接入日志系统（如 ELK）或性能监控（如 Prometheus），线上报错率飙升就自动报警，甚至比用户投诉还快。</li>
+<li>A/B 测试：同时跑两个版本，看哪个用户转化率更高，用真实数据说话。</li>
+<li>线上问题反哺：把线上漏测的 Bug 拿回来补进线下自动化用例，防止下次再犯。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>补充：现在面试还爱问”<strong>左移和右移的边界在哪</strong>“——答案是<strong>质量责任的主体变了</strong>。左移阶段，测试是”预防者”，产出是需求和设计的风险清单；右移阶段，测试是”观察者和守门人”，产出是告警规则和回滚决策依据。中间那段（提测到上线）才是传统测试的主战场。</p>
+</blockquote>
+<h3 id="1-7-除了-Bug-数量，还有哪些质量指标"><a href="#1-7-除了-Bug-数量，还有哪些质量指标" class="headerlink" title="1.7 除了 Bug 数量，还有哪些质量指标"></a>1.7 除了 Bug 数量，还有哪些质量指标</h3><p><strong>核心结论</strong>：缺陷密度、修复率、重开率、线上漏测率、自动化覆盖率。</p>
+<ul>
+<li><strong>缺陷密度</strong>：Bug 数 / 代码行数或功能点数，衡量模块质量。</li>
+<li><strong>缺陷修复率</strong>：已修复 Bug / 总 Bug 数，衡量开发修复进度。</li>
+<li><strong>缺陷重开率</strong>：修复后验证不通过重新打开的比例，衡量修复质量。</li>
+<li><strong>自动化覆盖率</strong>：自动化用例数 / 总用例数，衡量回归效率。</li>
+<li><strong>线上漏测率（核心 KPI）</strong>：先理解两个词——**”线上”<strong>指真实用户正在使用的生产环境，</strong>“线下”**指开发和测试人员内部使用的测试环境。<ul>
+<li><strong>公式</strong>：线上漏测率 = 线上发现的 Bug 数 / 总 Bug 数（总 Bug 数 = 线上发现的 + 线下测试发现的）。</li>
+<li><strong>大白话</strong>：假设一个版本共发现 100 个 Bug，其中 95 个是上线前（线下）揪出来的，只有 5 个上线后被真实用户踩到，那漏测率就是 5 / 100 = 5%。</li>
+<li><strong>为什么是核心 KPI</strong>：它直接衡量<strong>测试工作的有效性</strong>。漏测率越低，说明测试团队在上线前拦截了绝大多数问题；漏测率高，说明测试存在严重盲区，把风险直接暴露给了真实用户。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>补充：还有几个值得提的指标——<strong>MTTR</strong>（平均修复时长）、<strong>MTTD</strong>（平均发现时长）、<strong>逃逸缺陷等级分布</strong>（漏出去的 Bug 里有多少是致命级，比数量更能说明问题）、<strong>需求用例覆盖率</strong>（有多少需求点没有对应用例）。以及在智驾行业特有的<strong>MPI（平均接管里程）</strong>、每千公里急刹次数、仿真回归通过率。</p>
+</blockquote>
+<h3 id="1-8-怎么理解高优风险问题？什么样的问题算高优"><a href="#1-8-怎么理解高优风险问题？什么样的问题算高优" class="headerlink" title="1.8 怎么理解高优风险问题？什么样的问题算高优"></a>1.8 怎么理解高优风险问题？什么样的问题算高优</h3><p><strong>核心结论</strong>：影响核心业务、导致系统崩溃/数据丢失、安全漏洞、阻塞测试。</p>
+<ul>
+<li><strong>业务阻断</strong>：主流程走不通，如电商无法下单、社交无法发消息。</li>
+<li><strong>系统稳定性</strong>：导致 App 闪退、服务 Crash、服务器宕机、内存泄漏。</li>
+<li><strong>数据问题</strong>：数据丢失、脏数据、金额计算错误。</li>
+<li><strong>安全合规</strong>：用户隐私泄露、支付漏洞。</li>
+<li><strong>阻塞性</strong>：该 Bug 导致后续测试用例无法执行。</li>
+</ul>
+<blockquote>
+<p>补充：判断”高优”其实有个通用公式：<strong>影响面 × 严重度 × 不可恢复性</strong>。影响面是全量用户还是 1%，严重度是崩溃还是卡顿，不可恢复性是数据永久丢了还是重试一下就好。三个都高，就是致命；只有一两个高，就按业务方能不能接受来定。</p>
+</blockquote>
+<hr>
+<h2 id="二、自动化测试与工具链（pytest-Git-CI·CD）"><a href="#二、自动化测试与工具链（pytest-Git-CI·CD）" class="headerlink" title="二、自动化测试与工具链（pytest / Git / CI·CD）"></a>二、自动化测试与工具链（pytest / Git / CI·CD）</h2><h3 id="2-1-什么是-pytest"><a href="#2-1-什么是-pytest" class="headerlink" title="2.1 什么是 pytest"></a>2.1 什么是 pytest</h3><p>pytest 是一个成熟且功能丰富的 Python 测试框架，可以理解为<strong>编写和运行自动化测试脚本的”操作系统”</strong>。相比 Python 自带的 <code>unittest</code>，它最大的优势是**”极简”和”强大”**：</p>
+<ol>
+<li><strong>极简的语法</strong>：不需要写复杂的类继承，也不用记 <code>self.assertEqual()</code> 这种冗长方法，直接用 Python 原生的 <code>assert</code> 关键字就能做断言，代码非常干净。</li>
+<li><strong>自动发现用例</strong>：只要文件名以 <code>test_</code> 开头、函数名也以 <code>test_</code> 开头，pytest 就能自动找到并执行，真正做到”约定优于配置”。</li>
+<li><strong>强大的插件生态</strong>：可与各种工具无缝集成，比如生成 HTML 测试报告、统计代码覆盖率、并行执行测试等。</li>
+</ol>
+<blockquote>
+<p>补充：几个必须能报出来的配套能力。</p>
+<ul>
+<li><strong>参数化 <code>@pytest.mark.parametrize</code></strong>：一份用例逻辑喂多组数据，避免复制粘贴。</li>
+<li><strong>标记 <code>@pytest.mark.smoke / p2</code></strong>：给用例打标签，配合 <code>pytest -m "smoke and not slow"</code> 做分层执行。</li>
+<li><strong><code>conftest.py</code></strong>：目录级的共享配置，向下的子目录自动生效，不需要 import。</li>
+<li><strong>并行 <code>pytest-xdist</code></strong>（<code>-n auto</code>）、<strong>覆盖率 <code>pytest-cov</code></strong>（<code>--cov</code>）、<strong>报告 <code>pytest-html</code></strong>、<strong>重试 <code>pytest-rerunfailures</code></strong>——这四件套基本就是企业标配。</li>
+<li><strong>执行顺序/依赖</strong> 一般不靠 <code>pytest-ordering</code> 硬绑，而是靠 fixture 表达依赖，避免用例之间互相污染。</li>
+</ul>
+</blockquote>
+<h3 id="2-2-什么是-Fixture"><a href="#2-2-什么是-Fixture" class="headerlink" title="2.2 什么是 Fixture"></a>2.2 什么是 Fixture</h3><p>如果说 pytest 是操作系统，那 <strong>fixture 就是它的”智能后勤管家”</strong>。写自动化测试时常见痛点：很多用例执行前要做一样的准备（连数据库、登录、建临时文件），执行后要做一样的清理（断连接、删文件）。不用 fixture，就得在每个测试函数里重复写”前置 Setup”和”后置 Teardown”，不仅啰嗦，而且一旦测试中途报错、清理代码可能不执行，导致资源泄漏。</p>
+<p><strong>fixture 的三大核心作用</strong>：</p>
+<ol>
+<li><strong>提供依赖数据与环境（Setup）</strong>：测试函数运行前先执行 fixture，准备好数据/对象/系统状态，并<strong>自动注入</strong>到测试函数参数中（依赖注入）。</li>
+<li><strong>自动清理资源（Teardown）</strong>：测试结束后自动执行清理（如关数据库连接），无论成功失败都能”打扫战场”，防止资源泄漏。</li>
+<li><strong>极高的复用性与灵活性</strong>：把常用准备（如登录）写成 fixture 放进特殊文件 <code>conftest.py</code>，所有测试文件都能直接调用、无需 import；还能通过 <code>scope</code> 参数控制生命周期（每个测试函数执行一次，还是整个会话只执行一次）。</li>
+</ol>
+<p><strong>问答补充</strong>：</p>
+<ul>
+<li><strong>Q：pytest 里的 fixture 主要解决什么问题？</strong> A：解决用例的前置准备（Setup）和后置清理（Teardown），实现代码复用，支持依赖注入和不同作用域（function / class / module / session）的资源管理。</li>
+<li><strong>Q：怎么用 fixture 对用例做功能模块划分？</strong> A：通过 <code>conftest.py</code> 按目录结构组织 fixture，利用 <code>@pytest.mark</code> 打标签，结合 <code>pytest -m</code> 命令按模块/标签筛选执行。</li>
+</ul>
+<blockquote>
+<p>补充：<code>yield</code> 是 fixture 的 clean teardown 写法——<code>yield</code> 之前是 setup，之后是 teardown，即使用例断言失败也会执行。这是”为什么 fixture 比手写 setup/teardown 更安全”的技术原因。</p>
+<p>另外 <code>autouse=True</code> 让 fixture 自动生效；<code>scope="session"</code> 适合登录态、数据库连接这种昂贵资源；fixture 之间可以互相依赖（fixture 嵌套），这天然形成了一棵”依赖树”，比在用例里写初始化顺序清晰得多。</p>
+</blockquote>
+<h3 id="2-3-什么是断言（Assertion）"><a href="#2-3-什么是断言（Assertion）" class="headerlink" title="2.3 什么是断言（Assertion）"></a>2.3 什么是断言（Assertion）</h3><p>断言是测试脚本里的**”质检员”或”裁判”<strong>，核心职责是</strong>验证程序的”实际结果”是否符合”预期结果”**：符合则通过，不符合则失败并立刻抛出错误告诉你哪里出了问题。</p>
+<p><strong>为什么断言是测试的灵魂</strong>：没有断言的自动化测试，就像没有裁判的足球赛——你只知道球在场上滚来滚去（脚本跑完了），但不知道到底是赢是输，测试就失去了意义。它有三个关键作用：</p>
+<ol>
+<li><strong>定义通过标准</strong>：明确告诉机器什么情况下这个测试算”成功”。</li>
+<li><strong>快速定位缺陷</strong>：断言失败时框架给出详细错误信息（期望值 vs 实际值），帮你迅速判断是前端没渲染出来还是后端返回了错数据。</li>
+<li><strong>自动化决策依据</strong>：在 CI/CD 流水线中，断言成败直接决定代码能不能合并、能不能上线。</li>
+</ol>
+<blockquote>
+<p>补充：pytest 的 <code>assert</code> 有个隐藏福利——<strong>失败时会自动做”断言重写”（assertion rewriting）</strong>，把 <code>assert a == b</code> 展开成”两边各是什么值”，所以不需要 <code>assertEqual</code> 那样的专用方法也能看懂错误。这是它比 <code>unittest</code> 舒服的核心原因之一。</p>
+<p>断言也要分层次：<strong>值断言</strong>（字段对不对）→ <strong>结构断言</strong>（schema / 字段类型）→ <strong>业务断言</strong>（状态迁移对不对）→ <strong>契约断言</strong>（接口文档一致性）。只测第一层最容易漏 Bug。</p>
+</blockquote>
+<h3 id="2-4-自动化脚本失败重试的方法"><a href="#2-4-自动化脚本失败重试的方法" class="headerlink" title="2.4 自动化脚本失败重试的方法"></a>2.4 自动化脚本失败重试的方法</h3><p><strong>核心结论</strong>：插件重试（pytest-rerunfailures）或代码逻辑重试。</p>
+<ul>
+<li><strong>插件法（最常用且优雅）</strong>：安装 <code>pytest-rerunfailures</code>，命令行加参数 <code>pytest --reruns 3 --reruns-delay 1</code>，表示失败后重试 3 次、每次间隔 1 秒。</li>
+<li><strong>代码法（不推荐，代码冗余）</strong>：在测试代码中用 <code>try...except</code> 捕获异常，在 <code>except</code> 块里再次调用测试逻辑。</li>
+<li><strong>适用场景</strong>：主要解决 UI 自动化中的偶发性不稳定（Flaky Tests）或网络波动问题。</li>
+</ul>
+<blockquote>
+<p>补充：重试是<strong>止痛药不是解药</strong>。要区分两种失败——<strong>环境抖动</strong>（网络、启动慢，重试合理）和<strong>真 Bug</strong>（重试后仍然复现，必须暴露）。所以：</p>
+<ol>
+<li>只对标记为”不稳定”的用例开重试，不要全局开。</li>
+<li>记录<strong>重试次数</strong>，重试率高说明用例本身要修，不是加更多重试。</li>
+<li>断言类的失败（预期值不符）通常<strong>不该重试</strong>，否则会把真 Bug 藏起来。</li>
+</ol>
+</blockquote>
+<h3 id="2-5-显式等待-vs-隐式等待"><a href="#2-5-显式等待-vs-隐式等待" class="headerlink" title="2.5 显式等待 vs 隐式等待"></a>2.5 显式等待 vs 隐式等待</h3><p><strong>核心结论</strong>：隐式是全局轮询等待，显式是针对性条件等待。</p>
+<h4 id="隐式等待（Implicit-Wait）：全局的”笨管家”"><a href="#隐式等待（Implicit-Wait）：全局的”笨管家”" class="headerlink" title="隐式等待（Implicit Wait）：全局的”笨管家”"></a>隐式等待（Implicit Wait）：全局的”笨管家”</h4><p>好比雇个管家：”以后我找任何东西，没找到就每隔半秒帮我找一次，最多找 10 秒，还找不到就告诉我失败。”</p>
+<ul>
+<li><strong>全局生效</strong>：代码开头设置一次（如 <code>driver.implicitly_wait(10)</code>），后面所有元素查找都自动带上”找 10 秒”的规则。</li>
+<li><strong>只认”存在”</strong>：只管元素在不在网页代码（DOM）里，不管它是否被遮挡、能不能点击。</li>
+<li><strong>致命缺点</strong>：某元素真因 Bug 没加载出来，脚本会<strong>傻等</strong>满 10 秒才报错，极其拖慢效率。</li>
+</ul>
+<h4 id="显式等待（Explicit-Wait）：精准的”特种兵”"><a href="#显式等待（Explicit-Wait）：精准的”特种兵”" class="headerlink" title="显式等待（Explicit Wait）：精准的”特种兵”"></a>显式等待（Explicit Wait）：精准的”特种兵”</h4><p>好比亲自盯某个任务：”我要等这个’登录’按钮变成<strong>可点击</strong>状态，最多等 10 秒，一旦可点击立刻点它，绝不浪费时间。”</p>
+<ul>
+<li><strong>局部生效</strong>：针对特定元素、特定条件写，不影响其他代码。</li>
+<li><strong>条件丰富</strong>：不仅能等”存在”，还能等”可见””可点击”，甚至等一段特定文本出现。</li>
+<li><strong>效率极高</strong>：条件一满足立刻往下走，绝不傻等。</li>
+</ul>
+<h4 id="什么时候用隐式等待（应用场景）"><a href="#什么时候用隐式等待（应用场景）" class="headerlink" title="什么时候用隐式等待（应用场景）"></a>什么时候用隐式等待（应用场景）</h4><ol>
+<li><strong>全局兜底容错（应对网络抖动）</strong>：真实环境里网络延迟、响应变慢是常态，脚本完全没等待机制遇到 0.1 秒抖动就大面积报错。在初始化 Driver 时设一个<strong>较短</strong>的隐式等待（3~5 秒），给整个会话加一层”基础容错率”，吸收不可预测的微小延迟，防止脚本过脆（Flaky）。</li>
+<li><strong>静态页面与简单项目的”代码瘦身”</strong>：传统非前后端分离页面，元素通常在加载时就已在 DOM 树中、或加载节奏很稳定；这时给每个 <code>find_element</code> 套显式等待会极其臃肿，设一次隐式等待即可保持代码极简、降低维护成本。</li>
+<li><strong>快速搭原型或冒烟测试（Smoke Test）</strong>：敏捷开发需快速跑通核心链路验证系统基本可用，不必为每个元素写复杂显式条件，直接用隐式等待快速让脚本跑起来。</li>
+</ol>
+<h4 id="推荐的组合用法"><a href="#推荐的组合用法" class="headerlink" title="推荐的组合用法"></a>推荐的组合用法</h4><p>隐式等待作为<strong>全局兜底（设短一点，如 5 秒）</strong>，显式等待用于<strong>处理特定加载慢的元素（如 AJAX 请求）</strong>。</p>
+<h4 id="同一脚本里既有显式又有隐式，等待时间怎么算？"><a href="#同一脚本里既有显式又有隐式，等待时间怎么算？" class="headerlink" title="同一脚本里既有显式又有隐式，等待时间怎么算？"></a>同一脚本里既有显式又有隐式，等待时间怎么算？</h4><p><strong>核心结论</strong>：以显式等待为准（显式覆盖隐式）。当代码执行到显式等待（<code>WebDriverWait</code>）时，Selenium 会暂时忽略隐式等待设置；在显式时间内找到元素就继续，超时没找到直接抛 <code>TimeoutException</code>，<strong>不会再叠加</strong>隐式等待的时间。</p>
+<blockquote>
+<p>补充：还有第三种——<strong>强制等待 <code>time.sleep()</code></strong>。它不看条件、纯睡固定时长，<strong>只适合调试</strong>，写进用例就是技术债：机器慢的时候不够睡，机器快的时候白等。</p>
+<p>顺带一个工程细节：等待的<strong>超时必须小于 CI 的单步超时</strong>，否则一个卡住的用例会把整条流水线拖到超时失败，报错信息还只能看到”某一步超时”，看不出是哪个元素。</p>
+</blockquote>
+<h3 id="2-6-Git-使用流程与各区域职责"><a href="#2-6-Git-使用流程与各区域职责" class="headerlink" title="2.6 Git 使用流程与各区域职责"></a>2.6 Git 使用流程与各区域职责</h3><p><strong>正常流程</strong>：Pull → Branch → Modify → Add → Commit → Push → MR。</p>
+<ol>
+<li><code>git pull</code>：更新本地主分支代码，保持与远程同步。</li>
+<li><code>git checkout -b feature-xxx</code>：创建并切换到新特性分支。</li>
+<li>修改代码 / 编写用例。</li>
+<li><code>git add .</code>：将修改添加到暂存区。</li>
+<li><code>git commit -m "feat: add login test"</code>：提交到本地仓库，写清提交信息。</li>
+<li><code>git push origin feature-xxx</code>：推送到远程仓库。</li>
+<li>在 GitLab/GitHub 上发起 Merge Request（MR），请求合并到主分支。</li>
+</ol>
+<p><strong>三个区域的职责</strong>：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>职责</th>
+<th>操作方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>工作区</strong></td>
+<td>你实际编写代码的目录，所有修改先在这里发生</td>
+<td>直接编辑文件</td>
+</tr>
+<tr>
+<td><strong>暂存区</strong></td>
+<td>提交前的缓冲区，存放”准备提交”的修改</td>
+<td>手动执行 <code>git add</code></td>
+</tr>
+<tr>
+<td><strong>本地版本库</strong></td>
+<td>永久保存提交历史的地方</td>
+<td>手动执行 <code>git commit</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Git 为什么要有暂存区</strong>：核心目的是<strong>解耦”代码修改”与”代码提交”</strong>，赋予开发者精细控制提交粒度的能力。没有暂存区，只能把工作区所有改动一次性提交，提交历史会变成”大杂烩”。实际后台开发非常强调<strong>提交的原子性</strong>——比如同时改了业务逻辑和底层工具类，可用暂存区把它们拆成两次独立 Commit，保证每次提交只包含一个完整逻辑变更，这对后续代码审查和问题回滚至关重要。</p>
+<p><strong>git commit（本地单机存档，Offline） vs git push（远程网络同步，Online）</strong>：</p>
+<ul>
+<li><strong><code>git commit</code></strong>：纯粹是<strong>本地磁盘 I/O 操作</strong>，Git 把暂存区内容打包成快照记录在本地隐藏文件夹 <code>.git</code> 的数据库里。<strong>完全不需要网络</strong>，高铁、飞机、断网都能无限次 commit。好比单机游戏的**”本地存档”**——打完一个小 BOSS 存个档，换件装备再存个档，这些存档点只有你自己的电脑知道。</li>
+<li><strong><code>git push</code></strong>：是<strong>网络传输操作</strong>，把本地 <code>.git</code> 数据库里的”存档记录”通过 HTTP/SSH 等协议上传到团队共享的远程服务器（GitHub/GitLab）。<strong>必须依赖网络且需要权限验证</strong>。好比把单机存档**”上传到云端排行榜”**，只有上传了队友才能看到你的进度或拉取代码一起开发。</li>
+</ul>
+<blockquote>
+<p>补充：几个必会被问的 Git 操作。</p>
+<ul>
+<li><strong><code>git reset</code> vs <code>git revert</code></strong>：<code>reset</code> 是<strong>改写历史</strong>（把 HEAD 往回挪，push 过的东西用了会害到队友）；<code>revert</code> 是<strong>新增一次反向提交</strong>（历史保留，安全）。<strong>已经 push 到公共分支的，只能用 revert。</strong></li>
+<li><strong><code>git stash</code></strong>：临时把工作区改动收起来，切分支救急、拉代码冲突前用。</li>
+<li><strong><code>git rebase</code> vs <code>merge</code></strong>：rebase 把本地提交”搬到”最新主干之上，历史是一条直线更干净；merge 保留分叉，能看出真实协作痕迹。<strong>铁律：不要 rebase 公共分支。</strong></li>
+<li><strong><code>git cherry-pick</code></strong>：只把某一次提交摘到当前分支（修 Bug 到 release 分支时常用）。</li>
+<li><strong>冲突解决</strong>：冲突不是”Git 坏了”，是两个人改了同一处。解决原则是读懂两边意图再合并，不是无脑选 ours/theirs。</li>
+<li><strong>分支模型</strong>：小型团队常用 <strong>trunk-based</strong>（主干开发 + 短分支 + 频繁合并），比 GitFlow 简单，也天然更适配 CI。</li>
+</ul>
+</blockquote>
+<h3 id="2-7-CI-CD-流水线与触发机制"><a href="#2-7-CI-CD-流水线与触发机制" class="headerlink" title="2.7 CI/CD 流水线与触发机制"></a>2.7 CI/CD 流水线与触发机制</h3><p>先理清三个概念：</p>
+<ul>
+<li><strong>CI 持续集成（Continuous Integration）</strong>：多人协作时大家频繁把代码合并到主干，每次合并自动触发编译、跑单元测试和代码静态检查。核心价值是<strong>尽早发现代码冲突和基础 Bug</strong>——测试没过，流水线直接报错拦截，防止烂代码污染主干。</li>
+<li><strong>CD 持续交付（Continuous Delivery）</strong>：在 CI 基础上，代码通过测试后被自动打包成可发布制品（如 Docker 镜像）并部署到测试/预发环境，此时代码已处于**”随时可以上线”<strong>状态。核心特点：最后一步”发布到生产环境”需</strong>人工点击确认**。</li>
+<li><strong>CD 持续部署（Continuous Deployment）</strong>：持续交付的进阶版——只要代码通过所有自动化测试就<strong>全自动</strong>发布到线上生产环境，不需人工干预。核心特点：对自动化测试覆盖率要求极高，因为没有人工把关，测试用例是唯一防线。</li>
+</ul>
+<p><strong>一张表看懂核心区别</strong>：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>持续集成（CI）</th>
+<th>持续交付（Delivery）</th>
+<th>持续部署（Deployment）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心动作</strong></td>
+<td>自动构建、跑单元测试</td>
+<td>自动打包、部署到预发环境</td>
+<td>自动发布到生产环境</td>
+</tr>
+<tr>
+<td><strong>上线方式</strong></td>
+<td>无上线能力</td>
+<td><strong>人工</strong>点击发布</td>
+<td><strong>全自动</strong>上线</td>
+</tr>
+<tr>
+<td><strong>核心价值</strong></td>
+<td>尽早发现集成错误</td>
+<td>保证代码随时可安全发布</td>
+<td>极致的交付效率</td>
+</tr>
+</tbody></table></div>
+<p><strong>怎么搭建</strong>：用 Jenkins/GitLab CI 配置 Git 仓库地址、构建工具（如 Maven/Gradle）、测试命令（如 <code>pytest</code>）、邮件通知插件。</p>
+<p><strong>三种”叫醒”流水线的方式（触发机制）</strong>：</p>
+<ul>
+<li><strong>Webhook（最常用，全自动，事件驱动）</strong>：<ul>
+<li>痛点：以前 Jenkins 像个强迫症，每隔几分钟去问 GitLab”有新代码吗”，浪费服务器资源（这叫<strong>轮询 Pull</strong>）。</li>
+<li>原理：Webhook 相当于给 GitLab 留个”报警电话”。开发者一 Push，GitLab 立刻打电话叫醒 Jenkins 干活。它的本质是一个**”反向 API”**：传统 API 是”拉模式”（客户端主动问服务器有没有新数据），Webhook 是”推模式”——你提前给服务器留一个 URL（如 <code>https://你的服务器.com/webhook</code>），告诉它”只要发生特定事件，就立刻往这个 URL 发一个 HTTP POST 请求”。</li>
+<li>优势：零延迟、不浪费资源，是面试最常问的”事件驱动”模式。</li>
+</ul>
+</li>
+<li><strong>定时触发（Cron 表达式，半自动）</strong>：像设闹钟，不管代码有没有变，时间一到强制干活。场景：每天凌晨 2 点大家都不写代码、服务器空闲时自动跑一遍全量回归测试，第二天上班直接看体检报告。</li>
+<li><strong>手动触发（兜底方案）</strong>：在 Jenkins 网页点”立即构建（Build Now）”。场景：线上突然出紧急 Bug，修完代码不想等自动流程，直接手动点一下立刻验证。</li>
+</ul>
+<p><strong>以 Go 语言项目为例，一条标准 CI 流水线的阶段</strong>：</p>
+<ol>
+<li><strong>代码拉取（Checkout）</strong>：把 Git 仓库代码拉到 Jenkins 服务器。</li>
+<li><strong>静态检查（Lint）</strong>：集成 <code>golangci-lint</code>，自动检查代码格式和潜在语法错误，把问题拦截在早期（质量左移）。</li>
+<li><strong>编译与单元测试（Build &amp; Test）</strong>：执行 <code>go build</code> 编译、<code>go test</code> 跑单元测试，通常要求测试覆盖率达标（如 ≥80%）才进下一步。</li>
+<li><strong>打包镜像（Package）</strong>：写 <code>Dockerfile</code>，把编译好的 Go 二进制打包成 Docker 镜像，推送到镜像仓库（Harbor / Docker Hub）。</li>
+<li><strong>自动化部署（Deploy）</strong>：通过脚本或工具（Kubernetes、Ansible）把新镜像部署到测试/生产环境。</li>
+</ol>
+<p><strong>面试话术</strong>：我们项目的 CI/CD 主要依赖 Git 平台和 Jenkins/GitLab CI。触发机制最常用 <strong>Webhook</strong>，把传统轮询变成<strong>事件驱动</strong>，代码一提交就自动触发流水线。针对 Go 项目，构建阶段集成 <code>golangci-lint</code> 做静态检查，然后跑单元测试，最后多阶段构建打成 Docker 镜像——确保推到主分支的代码不仅能编译通过，还经过自动化质量门禁检验。</p>
+<blockquote>
+<p>补充：三个能让回答更”落地”的点。</p>
+<ol>
+<li><strong>发布策略</strong>：<strong>蓝绿部署</strong>（两套环境切换，回滚瞬时）、<strong>灰度/金丝雀</strong>（按比例放量）、<strong>滚动更新</strong>（K8s 默认，逐个替换 Pod）。回滚预案是流水线的一部分，不是出事才想。</li>
+<li><strong>制品与环境分离</strong>：一次构建、多处部署（同一个镜像从测试环境一路推到生产），不要在每套环境重新编译——否则”测过的不是上线的”。</li>
+<li><strong>K8s 上部署 Go 服务的运行时坑</strong>：容器里 PID 1 收不到信号导致优雅退出失败（用 <code>exec</code> 形式或 <code>tini</code>）；<code>GOMAXPROCS</code> 在限制 CPU 的容器里可能取到宿主机核数（用 <code>automaxprocs</code>）；探针（liveness/readiness）配置不当会引发反复重启。</li>
+</ol>
+</blockquote>
+<hr>
+<h2 id="三、Linux-与线上问题排查"><a href="#三、Linux-与线上问题排查" class="headerlink" title="三、Linux 与线上问题排查"></a>三、Linux 与线上问题排查</h2><h3 id="3-1-Docker-部署后访问不通，怎么排查"><a href="#3-1-Docker-部署后访问不通，怎么排查" class="headerlink" title="3.1 Docker 部署后访问不通，怎么排查"></a>3.1 Docker 部署后访问不通，怎么排查</h3><p><strong>核心思路</strong>：查状态 → 查端口 → 查日志 → 查防火墙 → 进容器测。下面按”分层定位”的五步法展开（每步都说明为什么放这一步）：</p>
+<ol>
+<li><strong>查状态与日志（确认应用层是否存活）</strong>：<code>docker ps -a</code> 看状态、<code>docker logs -f 容器名</code> 看报错。如果容器主进程都没跑起来（Go 程序 panic 退出、配置文件缺失、数据库连不上），网络配置再完美也没用——先确认”人还活着”，再查”路通不通”；如果容器频繁重启，说明程序在报错。</li>
+<li><strong>容器内自测（证明应用层正常）</strong>：<code>docker exec -it 容器名 /bin/bash</code> 进入容器，执行 <code>curl 127.0.0.1:服务端口</code>。这是排障的<strong>分水岭</strong>：容器内能通，说明 Go Web 服务（Gin / net-http）已成功启动并监听端口，问题一定在”网络层”；容器内都不通，则是代码或配置问题。<strong>Go 高频踩坑点</strong>：若容器内 curl 通、但外部不通，极大概率是 Go 程序监听地址写死了 <code>127.0.0.1</code>，必须改成监听 <code>0.0.0.0</code>，否则外部流量经 Docker 网卡转发进来会被拒绝。</li>
+<li><strong>查端口映射（证明 Docker 网络配置正常）</strong>：<code>docker port 容器名</code> 或 <code>docker ps</code> 看 <code>Ports</code> 列，检查 <code>-p 宿主机端口:容器端口</code> 是否写反，或用 <code>netstat -tuln</code> 看宿主机端口是否被占用。这一步是确认 Docker 的”门牌号”挂对了没——映射写反或端口冲突，外部请求根本找不到容器。</li>
+<li><strong>宿主机自测（证明 NAT 转发正常）</strong>：在宿主机执行 <code>curl 127.0.0.1:宿主机端口</code>。这一步验证 Docker 的 iptables NAT 规则是否生效——宿主机能通，说明内部虚拟网桥（docker0）和端口转发机制正常，问题在更外层。</li>
+<li><strong>查防火墙与安全组（证明外部链路通畅）</strong>：检查云服务器控制台的<strong>安全组入方向规则</strong>，以及系统的 <code>iptables</code> / <code>firewalld</code> / <code>ufw</code> 是否放行该端口；同时确认内核 <code>ip_forward</code> 是否为 <code>1</code>。这是最外层大门，前面四步都通但外部仍访问不了，基本就是被云厂商安全组或系统防火墙拦截了——新手最容易忽略这一环。</li>
+</ol>
+<blockquote>
+<p>补充：几种”走完五步还是不通”的冷门原因。</p>
+<ul>
+<li><strong>Docker 网络模式</strong>：<code>--network host</code> 时端口映射参数是无效的（直接占用宿主机端口）；自定义 bridge 网络下容器间要用服务名而不是 <code>127.0.0.1</code>。</li>
+<li><strong>容器内没有 curl</strong>：精简镜像（alpine/distroless）里没装 curl，用 <code>wget -qO-</code> 或 <code>nc -zv 127.0.0.1 端口</code> 代替。</li>
+<li><strong>DNS 而不是网络</strong>：<code>curl</code> 域名失败但 IP 成功，是容器 DNS 配置问题（<code>/etc/resolv.conf</code>、<code>--dns</code>）。</li>
+<li><strong>健康检查未通过导致被反复重启</strong>：<code>docker inspect 容器名 | grep -A5 Health</code>。</li>
+<li><strong>时间/证书问题</strong>：容器时区不对会让 TLS 校验失败，看着像”连不上”。</li>
+</ul>
+</blockquote>
+<h3 id="3-2-怎么查看哪个进程占用了某个端口"><a href="#3-2-怎么查看哪个进程占用了某个端口" class="headerlink" title="3.2 怎么查看哪个进程占用了某个端口"></a>3.2 怎么查看哪个进程占用了某个端口</h3><p><strong>核心结论</strong>：<code>netstat</code>、<code>lsof</code>，现代系统更推荐 <code>ss</code>。</p>
+<ul>
+<li><strong>命令 1</strong>：<code>netstat -tulnp | grep 8080</code>（<code>-t</code> TCP、<code>-u</code> UDP、<code>-l</code> 监听、<code>-n</code> 数字显示端口、<code>-p</code> 显示进程 ID）。</li>
+<li><strong>命令 2</strong>：<code>lsof -i :8080</code>，直接列出占用 8080 端口的进程名和 PID。</li>
+<li><strong>后续操作</strong>：拿到 PID 后可用 <code>kill -9 PID</code> 杀掉进程（需谨慎）。</li>
+</ul>
+<p><strong>为什么 <code>ss</code> 更好（面试高分点）</strong>：面试只答 <code>netstat</code> 会显得知识略旧——现代 Linux 中 <code>netstat</code> 已被官方标记为<strong>弃用（Deprecated）</strong>，替代者是新一代工具 <strong><code>ss</code>（Socket Statistics）</strong>。<code>netstat</code> 靠读取 <code>/proc/net/</code> 目录下文件获取信息，并发连接数极高时非常慢；<code>ss</code> 直接通过 Netlink 机制与内核空间通信，效率极高，还能展示更丰富的 TCP 内部状态。</p>
+<blockquote>
+<p>高分话术：”排查端口占用传统上常用 <code>netstat -tulnp</code> 或 <code>lsof -i</code>，但 <code>netstat</code> 依赖读 proc 文件系统、高并发下性能较差；现代环境我更推荐 <code>ss -tulnp</code>，它通过 Netlink 和内核交互，查询更快，也是官方推荐的替代方案。”</p>
+</blockquote>
+<p><strong><code>lsof</code> 名字的含义</strong>：lsof = List Open Files（列出打开的文件），拆解为 ls（Linux 列出命令）+ of（open files 缩写）。它背后是 Linux 最核心的设计哲学——<strong>“一切皆文件（Everything is a file）”</strong>：在内核眼里，不仅文本、图片是文件，<strong>网络端口（Socket）、管道、设备统统被抽象成文件</strong>。所以 <code>lsof -i :8080</code> 的底层逻辑其实是”列出当前系统里所有被打开、且名字带 8080 的’网络文件’”。</p>
+<blockquote>
+<p>补充：<code>kill -9</code> 前建议先用 <code>kill -15</code>（SIGTERM）给进程一次优雅退出的机会，直接 <code>-9</code> 会跳过回调、可能丢日志、丢事务、留脏数据。系统排障的常用”顺手三件套”还有：<code>top</code>/<code>htop</code> 看 CPU 与负载、<code>free -h</code> 看内存、<code>df -h</code> 看磁盘——<strong>端口问题只是表层，线上告警首先要确认的是这三项有没有爆。</strong></p>
+</blockquote>
+<h3 id="3-3-提了-Bug，开发不回应-不认可怎么办"><a href="#3-3-提了-Bug，开发不回应-不认可怎么办" class="headerlink" title="3.3 提了 Bug，开发不回应/不认可怎么办"></a>3.3 提了 Bug，开发不回应/不认可怎么办</h3><p><strong>核心结论</strong>：确保证据确凿 → 沟通演示 → 引入第三方（产品/上级）→ 记录在案。</p>
+<ol>
+<li><strong>自查</strong>：确认环境没问题、复现步骤清晰，附带日志、截图、录屏，排除”无法复现”的借口。</li>
+<li><strong>沟通</strong>：不要只在 Bug 系统留言，当面或拉会演示，态度对事不对人。</li>
+<li><strong>仲裁</strong>：需求理解分歧拉产品经理确认，技术实现难度拉技术负责人评估。</li>
+<li><strong>记录</strong>：确认为”非 Bug”或”暂不修复”的，在 Bug 单上备注原因并关闭，避免后续扯皮。</li>
+</ol>
+<blockquote>
+<p>补充：这道题考的是<strong>沟通与流程意识</strong>，答题时最好带一句”升级路径”——先靠证据（复现率、日志、影响面），再靠规则（需求文档/接口约定怎么写的），最后才是升级（产品定需求、TL 定技术）。直接跳到最后一步，就算赢了一次也会输掉协作关系。</p>
+</blockquote>
+<hr>
+<h2 id="四、自动驾驶场景测试（核心加分项）"><a href="#四、自动驾驶场景测试（核心加分项）" class="headerlink" title="四、自动驾驶场景测试（核心加分项）"></a>四、自动驾驶场景测试（核心加分项）</h2><blockquote>
+<p>智驾场景设计的通用拆法：任何一个场景都能拆成 <strong>六层要素</strong>——道路（类型/曲率/坡度）、设施（标线/信号灯/路牌）、临时物（锥桶/水马/施工）、交通参与者（车/人/非机动车/动物）、环境（天气/光照/时间）、自车状态（车速/故障/载荷）。面试时先报这六层，再在每层里挑典型值，思路立刻清晰。行业里这套描述还有标准格式：<strong>OpenDRIVE</strong>（静态路网）+ <strong>OpenSCENARIO</strong>（动态场景），仿真用例就用它来描述。</p>
+</blockquote>
+<h3 id="4-1-智驾车辆通过十字路口，如何设计测试用例"><a href="#4-1-智驾车辆通过十字路口，如何设计测试用例" class="headerlink" title="4.1 智驾车辆通过十字路口，如何设计测试用例"></a>4.1 智驾车辆通过十字路口，如何设计测试用例</h3><p><strong>核心结论</strong>：正常通行 + 异常博弈 + 环境干扰，三类场景层层加压。</p>
+<h4 id="一、正常场景（基础功能验证，智驾的”及格线”）"><a href="#一、正常场景（基础功能验证，智驾的”及格线”）" class="headerlink" title="一、正常场景（基础功能验证，智驾的”及格线”）"></a>一、正常场景（基础功能验证，智驾的”及格线”）</h4><ul>
+<li><strong>信号灯响应</strong>：绿灯直行 / 左转 / 右转、红灯平稳刹停（需测试<strong>跟停距离</strong>，通常要求 ≥1m）、黄灯减速停车（测试系统能否根据车速和距离做出”通过或停车”的合理决策）。</li>
+<li><strong>车道关联</strong>：验证系统能否把信号灯与自车所在车道正确绑定——直行车道不能误用左转信号灯，左转车道不能看错直行灯。</li>
+</ul>
+<h4 id="二、异常与博弈场景（核心能力压测，拉开智驾差距的关键，考验感知、决策规划与多车-人机交互能力）"><a href="#二、异常与博弈场景（核心能力压测，拉开智驾差距的关键，考验感知、决策规划与多车-人机交互能力）" class="headerlink" title="二、异常与博弈场景（核心能力压测，拉开智驾差距的关键，考验感知、决策规划与多车/人机交互能力）"></a>二、异常与博弈场景（核心能力压测，拉开智驾差距的关键，考验感知、决策规划与多车/人机交互能力）</h4><ul>
+<li><strong>信号灯异常</strong>：<ul>
+<li><strong>灯态跳变</strong>：红灯刚变绿、前车起步慢，测试自车防追尾与跟车平顺性。</li>
+<li><strong>信号灯故障/遮挡</strong>：黄灯闪烁或红绿灯被大车遮挡时，系统不能盲目执行危险动作，需具备降级或人工接管提醒机制。</li>
+</ul>
+</li>
+<li><strong>交通参与者博弈（高危场景）</strong>：<ul>
+<li><strong>无保护左转</strong>：十字路口最复杂场景之一，自车左转需与对向直行车博弈；若对向车流量大，系统需具备”分阶段左转”（先进入路口中央等待间隙）的能力。</li>
+<li><strong>鬼探头（视线遮挡）</strong>：行人或非机动车从路边停放车辆后方突然横穿，是交通事故高发场景，极度考验 AEB（自动紧急制动）反应速度。</li>
+<li><strong>右转与行人/非机动车冲突</strong>：自车右转时需及时识别并避让侧向直行的行人或横穿的非机动车。</li>
+<li><strong>前车切入/加塞</strong>：相邻车道车辆以一定速度切入自车前方，自车需平稳调节车速、避免急刹（通常要求减速度 ≤ -4m/s²）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="三、环境干扰与长尾场景（极限边界探索，考验传感器鲁棒性与系统”崩溃临界点”）"><a href="#三、环境干扰与长尾场景（极限边界探索，考验传感器鲁棒性与系统”崩溃临界点”）" class="headerlink" title="三、环境干扰与长尾场景（极限边界探索，考验传感器鲁棒性与系统”崩溃临界点”）"></a>三、环境干扰与长尾场景（极限边界探索，考验传感器鲁棒性与系统”崩溃临界点”）</h4><ul>
+<li><strong>光照与天气干扰</strong>：逆光/过曝（日出日落时摄像头过曝无法识别红绿灯）；恶劣天气（雨天、大雾、夜间无路灯，光照度 &lt;50lux），测试传感器降噪与融合感知能力。</li>
+<li><strong>道路结构异常</strong>：车道线模糊/磨损/无标线（系统能否通过其他车辆轨迹或语义信息维持通行）；施工改道（路口有水马、锥桶或工人时，系统需识别并规划绕行，同时保障工人安全）。</li>
+<li><strong>极端长尾场景（Corner Case）</strong>：儿童横穿（体型小、隐蔽性强）、大雾中动物突然横穿，发生频率低但风险极高，是测安全盲区的重点；多车复杂博弈（如同时处理”前车倒车”与”对向踏板车”的优先级决策），探知系统综合处理边界。</li>
+</ul>
+<blockquote>
+<p>补充：把三类场景再”量化”一层，回答会更专业——每类场景都要给出<strong>可测的预期指标</strong>。比如：</p>
+<ul>
+<li>红灯刹停：停车线前停车位置误差、最大减速度、停车后是否溜车、跟停距离 ≥1 m。</li>
+<li>前车切入：TTC（Time To Collision，碰撞时间）阈值、减速度是否超过舒适上限（一般 &gt; -4 m/s² 算急刹）、是否触发后车追尾风险。</li>
+<li>鬼探头：从遮挡物后出现到自车制动的<strong>反应时间</strong>与<strong>是否在模型预测路径内</strong>（遮挡推理能力）。</li>
+<li>无保护左转：<strong>成功率</strong>、<strong>通过时间</strong>、<strong>是否出现”卡死路口”</strong>、<strong>是否急刹</strong>、<strong>是否与对向车产生小于安全距离的擦碰临界</strong>。</li>
+</ul>
+<p>面试时”场景 + 预期指标 + 判定阈值”三件套齐全，就比只会描述场景高一个档位。</p>
+</blockquote>
+<h3 id="4-2-什么叫”长尾”？为什么它是智驾的”生死线”"><a href="#4-2-什么叫”长尾”？为什么它是智驾的”生死线”" class="headerlink" title="4.2 什么叫”长尾”？为什么它是智驾的”生死线”"></a>4.2 什么叫”长尾”？为什么它是智驾的”生死线”</h3><p><strong>统计学背景</strong>：概念最早由《连线》杂志主编克里斯·安德森提出。把所有驾驶场景按”发生频率”画一条曲线：</p>
+<ul>
+<li><strong>头部（Head）</strong>：曲线左侧高高突起部分，代表<strong>常规场景</strong>——高速跟车、常规路口直行、识别标准红绿灯等，占日常驾驶 90% 以上，数据海量，算法很容易训练成熟。</li>
+<li><strong>尾部（Long Tail）</strong>：曲线右侧平缓但无限延伸的尾巴，代表<strong>长尾场景</strong>——大雾天遇到异形工程车、行人突然从大车后”鬼探头”、路面掉落半个轮胎等，发生概率极低（可能百万公里才一次），但种类无穷无尽。</li>
+</ul>
+<p><strong>为什么是”生死线”</strong>：行业有句名言——<strong>“常规场景决定下限，长尾场景决定上限”</strong>。</p>
+<ul>
+<li><strong>数据极度稀缺</strong>：常规场景可海量路测收集，长尾场景靠”守株待兔”式路测根本收集不到足够样本。</li>
+<li><strong>模型泛化能力差</strong>：AI 模型在海量常规数据上训练得很好，一旦遇到没见过的长尾场景，泛化能力急剧下降，导致感知失败或决策混乱。</li>
+<li><strong>容错率极低</strong>：常规场景下系统卡顿一下只影响体验，长尾场景下（如高速遇障碍物）任何一次失误代价都极其高昂。</li>
+</ul>
+<p><strong>智驾领域典型的长尾场景</strong>：极端天气/光照（暴雪、浓雾、沙尘暴、严重逆光过曝）；罕见物体（掉落的轮胎、侧翻车辆、动物横穿、异形工程车）；复杂博弈（无保护左转多车博弈、非机动车闯红灯、强行加塞）；特殊路构（无标线乡村土路、临时施工改道、高精地图缺失区域）。</p>
+<p><strong>行业如何解”长尾”（面试加分项）</strong>：核心逻辑是**”数据闭环（Data-Centric Loop）”**。</p>
+<ul>
+<li><strong>挖掘</strong>：通过影子模式（Shadow Mode）或用户众包，在真实世界触发并回传罕见异常数据。</li>
+<li><strong>生成</strong>：用生成式 AI（如 Diffusion 模型）或世界模型，在数字孪生环境里<strong>批量生成</strong>无穷无尽的长尾场景变体（改天气、光照、障碍物位置），让系统在虚拟世界疯狂”刷题”。</li>
+<li><strong>仿真</strong>：在仿真平台做大规模回归测试，确保修复一个长尾 Bug 没有引入新的长尾 Bug。</li>
+</ul>
+<blockquote>
+<p>补充：为什么”仿真”是长尾的唯一现实解——<strong>算数量级</strong>。真实路测要验证一个”百万公里一次”的场景，理论上要跑百万公里；一个车队一年跑 1000 万公里，也才碰到 10 次，统计上根本不够。仿真一晚上能跑几十万次，还能<strong>主动构造</strong>这个场景而不是等它出现。这就是为什么测试岗的日常产出里，仿真场景库比路测里程更值钱。</p>
+<p>但仿真有个硬伤：<strong>“仿真里过了，现实里不一定行”（sim-to-real gap）</strong>。所以还要配真实路采回放和影子模式做交叉验证，形成”仿真跑量 + 实车抽检”的组合。</p>
+</blockquote>
+<h3 id="4-3-什么是-ODD（设计运行范围）"><a href="#4-3-什么是-ODD（设计运行范围）" class="headerlink" title="4.3 什么是 ODD（设计运行范围）"></a>4.3 什么是 ODD（设计运行范围）</h3><p><strong>ODD（Operational Design Domain，设计运行域/范围）</strong>，简单说就是智驾系统的**”能力边界”<strong>或</strong>“安全使用说明书”**：它定义系统在哪些具体环境、路况和条件下能安全有效工作。一旦超出范围，系统必须发出警告要求人类接管，或自动执行最小风险策略（比如靠边停车）。</p>
+<p>在行业标准（如 SAE J3016）中，ODD 通常包含这几个维度的限制：</p>
+<ul>
+<li><strong>道路类型</strong>：仅限高速公路、城市快速路，还是支持复杂城区道路？</li>
+<li><strong>环境/天气条件</strong>：晴天、雨天、雪天、大雾等能见度条件。</li>
+<li><strong>光照条件</strong>：白天、夜间（有/无路灯）、逆光等。</li>
+<li><strong>地理与时间限制</strong>：是否限定特定城市？是否仅限白天运行？</li>
+<li><strong>车辆状态</strong>：车速范围、车辆是否发生故障等。</li>
+</ul>
+<p><strong>结合例子</strong>：</p>
+<ul>
+<li><strong>隧道内 GPS 丢失</strong>：若一台车智驾严重依赖高精地图和 GPS 定位，那”无 GPS 信号的隧道”就<strong>超出了它的 ODD</strong>，系统必须降级或提示接管。</li>
+<li><strong>恶劣天气下的传感器降级</strong>：大雨大雪导致摄像头过曝/遮挡、激光雷达点云衰减，若系统判断天气恶劣程度超出设计阈值，就触发 <strong>ODD 退出机制</strong>，提示驾驶员接管。</li>
+</ul>
+<p><strong>行业现状</strong>：目前市面宣传的 L2+ 或 L3 级辅助驾驶都有严格 ODD 限制，只有 L5 级完全自动驾驶才没有 ODD 限制（但尚未实现）。</p>
+<blockquote>
+<p>补充：ODD 对测试岗的直接含义是——<strong>测试的边界 = ODD 的边界，而且要比 ODD 稍微往外扩一圈</strong>。ODD 内测”功能对不对”，ODD 边界上测”降级机制灵不灵”（退出提示、最小风险停车、接管时间窗口），ODD 外测”系统知不知道自己不行”（这是最容易被忽略、也最容易出事故的一类）。</p>
+<p>与之配套的两个词：<strong>MRM（Minimum Risk Maneuver，最小风险策略）</strong>——系统撑不住时怎么安全收场；<strong>DDT（Dynamic Driving Task，动态驾驶任务）</strong>——“开车”这件事本身包含的转向、加减速、目标和事件探测与响应（OEDR）。分级标准本质就是在划分”谁来承担 DDT 的哪部分”。</p>
+</blockquote>
+<h3 id="4-4-什么是”无保护左转”"><a href="#4-4-什么是”无保护左转”" class="headerlink" title="4.4 什么是”无保护左转”"></a>4.4 什么是”无保护左转”</h3><p>**无保护左转（Unprotected Left Turn）**是城市十字路口最复杂、最考验智驾博弈能力的场景之一，被称为智驾的”噩梦”或”分水岭”。</p>
+<p><strong>具体场景</strong>：车辆在十字路口左转时，<strong>没有专门的左转绿色箭头信号灯</strong>（或左转绿灯与对向直行绿灯同时亮起），意味着左转车辆必须<strong>横穿对向直行车流</strong>。</p>
+<p><strong>为什么是难点</strong>：</p>
+<ol>
+<li><strong>动态博弈</strong>：系统不能”看到绿灯就走”，必须在对向直行车流中<strong>寻找安全的”时间窗口”</strong>，需精准预测对向车辆速度、距离，并判断对方是否减速让行。</li>
+<li><strong>多目标干扰</strong>：左转过程中不仅盯对向汽车，还要防范侧方突然窜出的行人、非机动车（电动车）。</li>
+<li><strong>决策的两难</strong>：<strong>太保守</strong>——一直停在路口等，永远找不到空档，导致后车狂按喇叭甚至卡死路口；<strong>太激进</strong>——硬着头皮冲，容易与对向直行车碰撞，或让乘客极度恐慌。</li>
+</ol>
+<p><strong>测试重点</strong>（属于”复杂决策与异常博弈”核心场景）：看系统<strong>敢不敢走</strong>（决策果断性）、<strong>什么时候走</strong>（时机判断）、<strong>走的时候会不会犹豫或急刹</strong>（控车平顺性）。目前特斯拉 FSD、华为 ADS、智己（Momenta 方案）等头部智驾系统，都在通过”端到端大模型”提升无保护左转的成功率和拟人化程度，力求像”老司机”一样果断平顺地完成博弈。</p>
+<blockquote>
+<p>补充：无保护左转在<strong>法规和通行规则</strong>上也有讲究，是面试的隐藏加分点。</p>
+<ul>
+<li>中国《道路交通安全法实施条例》的逻辑是：<strong>转弯让直行、右转让左转</strong>。所以左转车在对向直行车流前必须让行，不能”抢”。</li>
+<li>但对向车<strong>主动减速让行</strong>时，自车如果继续僵持反而会扰乱交通流（这就是”该走不走”也是缺陷的原因）。</li>
+<li>因此”最优解”不是”永远让行”，而是<strong>识别对方的让行意图</strong>——这需要预测模块给出”对向车是否会减速”的概率，而不是只给一条轨迹。</li>
+</ul>
+<p>这也解释了为什么端到端在这类场景上容易被夸：它天然学到的是”人类怎么博弈”，而不是规则怎么写。但代价是不能保证安全边界，所以量产方案普遍是”端到端出轨迹 + 规则/安全层兜底”。</p>
+</blockquote>
+<h3 id="4-5-通用场景题：从家里到公司，智驾系统要考虑哪些方面"><a href="#4-5-通用场景题：从家里到公司，智驾系统要考虑哪些方面" class="headerlink" title="4.5 通用场景题：从家里到公司，智驾系统要考虑哪些方面"></a>4.5 通用场景题：从家里到公司，智驾系统要考虑哪些方面</h3><p><strong>核心结论</strong>：规划 + 控制 + 感知 + 决策。</p>
+<ul>
+<li><strong>路线规划</strong>：全局路径规划（导航）、局部路径重规划（前方拥堵/事故绕行）。</li>
+<li><strong>控制执行</strong>：拥堵路况跟车（防加塞）、上下匝道（平滑变道）、环岛通行。</li>
+<li><strong>复杂决策</strong>：无保护左转（判断对向来车）、施工路段避让（借道通行）。</li>
+<li><strong>ODD（设计运行范围）</strong>：隧道内 GPS 丢失、恶劣天气（雨雪）下的传感器降级策略。</li>
+</ul>
+<blockquote>
+<p>补充：这类”开放题”有个万能答题骨架——<strong>按行程时间轴铺开</strong>：出发前（规划、ODD 检查、车况自检）→ 起点（地库/无 GPS、窄路会车、行人穿行）→ 主路（跟车、变道、加塞、施工）→ 高速段（汇入汇出、大车遮挡、疲劳提醒）→ 出口（匝道曲率、限速变化）→ 终点（停车场泊车、寻找车位）。<strong>时间轴 + 每段挑 2 个场景</strong>，比按”感知决策规划”分类更让人觉得你有实战感。</p>
+</blockquote>
+<h3 id="4-6-通用场景题：针对-APP-个人主页设计测试用例"><a href="#4-6-通用场景题：针对-APP-个人主页设计测试用例" class="headerlink" title="4.6 通用场景题：针对 APP 个人主页设计测试用例"></a>4.6 通用场景题：针对 APP 个人主页设计测试用例</h3><p><strong>核心结论</strong>：UI 显示 + 功能交互 + 异常处理。</p>
+<ul>
+<li><strong>UI</strong>：头像加载（默认/自定义）、昵称显示（超长截断）、排版对齐、深色模式适配。</li>
+<li><strong>功能</strong>：点击头像/昵称跳转编辑页；点击”我的关注/粉丝/获赞”跳转对应列表；下拉刷新数据、上拉加载更多。</li>
+<li><strong>异常</strong>：断网进入页面（显示缓存或错误提示）；弱网加载（显示 Loading 骨架屏）；数据为空时的占位图显示。</li>
+</ul>
+<blockquote>
+<p>补充：这类题的得分点在**”边界数据”<strong>。昵称除了超长，还要测：emoji / 特殊字符 / 生僻字（𠮷 这类超出基本平面的字符）/ 全空白 / 二维码图；头像测：超大图、gif、违规图、加载失败；数字测：0 关注、99+ 未读数、超大数字（亿级）如何缩写。再加一条</strong>安全与隐私**：他人能否通过 URL 直接访问私密主页（越权）、能否抓包看到手机号。</p>
+</blockquote>
+<hr>
+<h2 id="五、面试速查：12-个高频问题"><a href="#五、面试速查：12-个高频问题" class="headerlink" title="五、面试速查：12 个高频问题"></a>五、面试速查：12 个高频问题</h2><ol>
+<li><strong>等价类划分和边界值的关系？</strong> 等价类负责”抽样”，边界值负责”抽在坑上”，两者几乎总是搭配使用。</li>
+<li><strong>场景法里备选流怎么设计？</strong> 从”可重复、可撤销、可中断”三个角度切入，再验证重回 / 终止 / 回滚三种异常处理。</li>
+<li><strong>覆盖率 100% 就代表质量好吗？</strong> 不代表。覆盖率只证明代码执行过，不证明断言正确、也不覆盖环境与交互类缺陷。</li>
+<li><strong>fixture 比手写 setup/teardown 强在哪？</strong> 依赖注入 + 作用域管理 + <code>yield</code> 保证异常时也能清理 + <code>conftest.py</code> 全局复用。</li>
+<li><strong>隐式等待和显式等待同时设置，超时怎么算？</strong> 显式等待生效时隐式等待被忽略，不叠加。</li>
+<li><strong>为什么要有暂存区？</strong> 让”改了什么”和”提交什么”解耦，保证提交原子性，便于评审和回滚。</li>
+<li><strong>已 push 的提交写错了怎么办？</strong> 用 <code>revert</code> 生成反向提交，不要 <code>reset</code> 改写公共历史。</li>
+<li><strong>Webhook 和轮询的区别？</strong> 轮询是拉，浪费资源且有延迟；Webhook 是推（反向 API），事件驱动、零延迟。</li>
+<li><strong>CI、持续交付、持续部署差在哪？</strong> 差在”上线那一步是谁按的按钮”：CI 无部署，Delivery 人工，Deployment 全自动。</li>
+<li><strong>容器里 curl 通、外面不通，最可能是什么？</strong> Go 服务监听在 <code>127.0.0.1</code>，改成 <code>0.0.0.0</code>；其次查端口映射、iptables/NAT、安全组。</li>
+<li><strong>长尾为什么是智驾生死线？</strong> 头部场景数据海量、算法容易成熟；长尾概率极低但种类无穷、样本稀缺、容错率极低，决定系统上限。</li>
+<li><strong>ODD 对测试意味着什么？</strong> 测试边界 = ODD 边界略微外扩：ODD 内测功能、边界测降级与接管、ODD 外测”系统知不知道自己不行”。</li>
+</ol>
+<hr>
+<h2 id="六、一页总结"><a href="#六、一页总结" class="headerlink" title="六、一页总结"></a>六、一页总结</h2><ul>
+<li><strong>用例设计</strong>：等价类 + 边界值（填坑）→ 场景法（串线，含备选流）→ 正交/判定表（组合）→ 错误推测（补漏）。</li>
+<li><strong>覆盖率</strong>：需求追踪矩阵（宏观）+ 科学设计（微观）+ 代码覆盖率（底层）+ 交叉评审（人工）。</li>
+<li><strong>左移右移</strong>：左移预防缺陷，右移快速发现与止损；中间提测到上线是主战场。</li>
+<li><strong>自动化</strong>：pytest（极简语法 + 自动发现 + 插件生态）+ fixture（依赖注入 + 自动清理）+ 断言（测试的灵魂）。</li>
+<li><strong>工具链</strong>：Git 三区 + 原子提交；CI 管集成与门禁，CD 管交付与发布；触发机制首选 Webhook。</li>
+<li><strong>排障</strong>：分层定位（状态 → 容器内 → 端口映射 → 宿主机 → 防火墙），端口用 <code>ss</code> 而不是 <code>netstat</code>。</li>
+<li><strong>智驾测试</strong>：场景六层要素 + 正常/异常博弈/环境干扰三层加压 + ODD 边界 + 长尾靠数据闭环解决。</li>
+</ul>
+</article>
+
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"/><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"/><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"/><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"/><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"/><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"/><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"/></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https:&#x2F;&#x2F;service.weibo.com&#x2F;share&#x2F;share.php?url&#x3D;https%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F&amp;title&#x3D;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%9A%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98%20-%20hi%2Cit&#39;s%20Qiu%20Yinlan!&amp;summary&#x3D;%0A%E5%89%8D%E5%8D%8A%E9%83%A8%E5%88%86%E6%98%AF%E6%8A%8A%E9%80%9A%E7%94%A8%E6%B5%8B%E8%AF%95%E5%B2%97%E7%9A%84%E5%85%AB%E8%82%A1%EF%BC%88%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E3%80%81pytest%E3%80%81Git%E3%80%81CI%2FCD%E3%80%81Linux%20%E6%8E%92%E9%9A%9C%EF%BC%89%E4%B8%80%E6%AC%A1%E8%AE%B2%E9%80%8F%EF%BC%8C%E5%90%8E%E5%8D%8A%E9%83%A8%E5%88%86%E6%98%AF%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E9%A2%98%EF%BC%88%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3%E3%80%81%E9%95%BF%E5%B0%BE%E3%80%81ODD%E3%80%81%E6%97%A0%E4%BF%9D%E6%8A%A4%E5%B7%A6%E8%BD%AC%EF%BC%89%E3%80%82%0A%E9%85%8D%E5%A5%97%E9%98%85%E8%AF%BB%EF%BC%9A%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%EF%BC%9A%E5%88%86%E7%BA%A7%E3%80%81%E6%84%9F%E7%9F%A5%E3%80%81%E7%AB%AF%E5%88%B0%E7%AB%AF%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%20%E2%80%94%E2%80%94%20%E9%82%A3%E7%AF%87%E8%AE%B2%E2%80%9D%E6%8A%80%E6%9C%AF..." target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https:&#x2F;&#x2F;x.com&#x2F;intent&#x2F;tweet?text&#x3D;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%9A%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98%20-%20hi%2Cit&#39;s%20Qiu%20Yinlan!&amp;url&#x3D;https%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https:&#x2F;&#x2F;t.me&#x2F;share&#x2F;url?url&#x3D;https%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F&amp;text&#x3D;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%9A%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98%20-%20hi%2Cit&#39;s%20Qiu%20Yinlan!" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https:&#x2F;&#x2F;wa.me&#x2F;?text&#x3D;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%9A%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98%20-%20hi%2Cit&#39;s%20Qiu%20Yinlan!%0Ahttps%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject&#x3D;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%EF%BC%9A%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98%20-%20hi%2Cit&#39;s%20Qiu%20Yinlan!&amp;body&#x3D;https%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"/></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fqiuyinlan.github.io%2F2026%2F11%2F30%2F%25E8%2587%25AA%25E5%258A%25A8%25E9%25A9%25BE%25E9%25A9%25B6%25E6%25B5%258B%25E8%25AF%2595%25E5%25B2%2597%25E5%25AD%25A6%25E4%25B9%25A0%25E7%25AC%2594%25E8%25AE%25B0%2520-%25E4%25BB%258E%25E7%2594%25A8%25E4%25BE%258B%25E8%25AE%25BE%25E8%25AE%25A1%25E5%2588%25B0%25E6%2599%25BA%25E9%25A9%25BE%25E5%259C%25BA%25E6%2599%25AF%25E5%25AE%259E%25E6%2588%2598%2F" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"/></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%20-%E5%88%86%E7%BA%A7%E6%84%9F%E7%9F%A5%E4%B8%8E%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%8A%80%E6%9C%AF%E5%85%A8%E8%A7%A3/">自动驾驶：分级、感知、端到端与世界模型</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Qiu Yinlan</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main></div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"/><circle cx="14" cy="11" r="4"/></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden>
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "https://qiuyinlan.github.io/2026/11/30/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer></script>
+<script data-stellar-script="core" defer src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&runtime=1"></script>
+
+
+<!-- inject -->
+<script src="/js/toc-float.js?v=20261117" defer></script>
+<script src="/js/category-filter.js?v=20261117" defer></script>
+<script src="/js/show-wordcount.js?v=20261117" defer></script>
+
+
+<script data-stellar-script="core" defer src="/js/navigation-init.js?v=2.0.0"></script>
+</div></body></html>
+
