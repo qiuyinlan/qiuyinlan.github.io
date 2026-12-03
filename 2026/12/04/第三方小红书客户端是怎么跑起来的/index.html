@@ -42,7 +42,7 @@
 <meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
 <meta property="article:author" content="Qiu Yinlan" data-stellar-page-meta="">
 <meta property="article:published_time" content="2026-12-03T16:40:00.000Z" data-stellar-page-meta="">
-<meta property="article:modified_time" content="2026-12-03T16:21:48.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-03T16:44:04.000Z" data-stellar-page-meta="">
 <meta property="article:tag" content="Android" data-stellar-page-meta="">
 <meta property="article:tag" content="小红书" data-stellar-page-meta="">
 <meta property="article:tag" content="网络协议" data-stellar-page-meta="">
@@ -64,7 +64,7 @@
 
   
 
-  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-12-04T00:40:00+08:00","dateModified":"2026-12-04T00:21:48+08:00","datePublished":"2026-12-04T00:40:00+08:00","description":"先说结论网上那些「纯净版小红书」、第三方客户端，不是把网页塞进 App 里。\n它们做的是另一件事：绕开网页，直接调小红书的接口拿 JSON，界面用原生控件自己画一遍。\n但接口不是想调就能调。小红书每个请求都带一个和环境绑死的签名，签不出来就被拦。所以这类客户端真正干的活，是想办法把签名算对。\n下面按一个请求的真实生命周期走一遍。\n一、同一个网站，两套入口小红书对外其实是两套东西：\n\n网页版：...","headline":"第三方小红书客户端是怎么跑起来的：WebView、签名与风控","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/12/04/%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/12/04/%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"逆向, 网络协议, Android, 小红书","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-12-04T00:40:00+08:00","dateModified":"2026-12-04T00:44:04+08:00","datePublished":"2026-12-04T00:40:00+08:00","description":"先说结论网上那些「纯净版小红书」、第三方客户端，不是把网页塞进 App 里。\n它们做的是另一件事：绕开网页，直接调小红书的接口拿 JSON，界面用原生控件自己画一遍。\n但接口不是想调就能调。小红书每个请求都带一个和环境绑死的签名，签不出来就被拦。所以这类客户端真正干的活，是想办法把签名算对。\n下面按一个请求的真实生命周期走一遍。\n一、同一个网站，两套入口小红书对外其实是两套东西：\n\n网页版：...","headline":"第三方小红书客户端是怎么跑起来的：WebView、签名与风控","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/12/04/%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/12/04/%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"逆向, 网络协议, Android, 小红书","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
   <link rel="stylesheet" href="/css/toc-float.css?v=20261117">
 <link rel="stylesheet" href="/css/card-style.css?v=20261117">
 
@@ -202,14 +202,14 @@
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E9%9A%BE-%E4%BB%8E%E5%85%8D%E6%8F%90%E5%88%B0%E5%AE%9E%E6%97%B6%E4%B8%AD%E7%BB%A7&#x2F;" title="语音对话为什么这么难：从「免提」到实时中继">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84&#x2F;" title="第三方小红书客户端是怎么跑起来的：WebView、签名与风控">
   
   
-  <span class="ui-collection__initial" aria-hidden="true">语</span>
+  <span class="ui-collection__initial" aria-hidden="true">第</span>
   
     <span class="ui-collection__content">
       
-      <span class="ui-collection__title">语音对话为什么这么难：从「免提」到实时中继</span>
+      <span class="ui-collection__title">第三方小红书客户端是怎么跑起来的：WebView、签名与风控</span>
       
       
     </span>
@@ -220,14 +220,14 @@
 
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84&#x2F;" title="第三方小红书客户端是怎么跑起来的：WebView、签名与风控">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E9%9A%BE-%E4%BB%8E%E5%85%8D%E6%8F%90%E5%88%B0%E5%AE%9E%E6%97%B6%E4%B8%AD%E7%BB%A7&#x2F;" title="语音对话为什么这么难：从「免提」到实时中继">
   
   
-  <span class="ui-collection__initial" aria-hidden="true">第</span>
+  <span class="ui-collection__initial" aria-hidden="true">语</span>
   
     <span class="ui-collection__content">
       
-      <span class="ui-collection__title">第三方小红书客户端是怎么跑起来的：WebView、签名与风控</span>
+      <span class="ui-collection__title">语音对话为什么这么难：从「免提」到实时中继</span>
       
       
     </span>
@@ -411,7 +411,7 @@
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%85%B4%E8%B6%A3/">兴趣</a>
 </div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-03T16:40:00.000Z">2026-12-04</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-03T16:21:48.000Z">2026-12-04</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-03T16:40:00.000Z">2026-12-04</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-03T16:44:04.000Z">2026-12-04</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
@@ -503,9 +503,56 @@
 <li>视频取 <code>origin_video_key</code>，直接拼 CDN 地址</li>
 </ul>
 <p>小红书 CDN 上存的原图原视频本身没有水印，水印是官方 App 下载时才烧上去的。所以拿源头文件，就没有水印这件事。</p>
+<h2 id="九、把难度拉到最高：抖音是怎么做的"><a href="#九、把难度拉到最高：抖音是怎么做的" class="headerlink" title="九、把难度拉到最高：抖音是怎么做的"></a>九、把难度拉到最高：抖音是怎么做的</h2><p>三家平台放一起看，难度是一条很清晰的阶梯：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>主要签名</th>
+<th>是否绑环境</th>
+<th>算法在哪</th>
+<th>第三方客户端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B 站</td>
+<td>WBI（<code>w_rid</code> + <code>wts</code>）</td>
+<td>不绑</td>
+<td>前端 JS，算法公开且稳定</td>
+<td>一堆，能活好几年</td>
+</tr>
+<tr>
+<td>小红书</td>
+<td><code>x-s</code>（mns 系）+ <code>x-t</code> + <code>x-rap-param</code></td>
+<td>绑死</td>
+<td>网页 JS，混淆，版本常换</td>
+<td>极少，做出来也脆</td>
+</tr>
+<tr>
+<td>抖音</td>
+<td><code>a_bogus</code> + <code>msToken</code>（web）；<code>X-Gorgon</code>、<code>X-Argus</code> 等（App）</td>
+<td>绑死，且绑设备</td>
+<td>web 在 JS，App 在 native so</td>
+<td>桌面和 iOS 有，安卓几乎为零</td>
+</tr>
+</tbody></table></div>
+<p>抖音的 web 端其实还能攻。<code>a_bogus</code> 已经有公开的纯 JS 实现（f2 这个项目的功劳），所以有人干脆在 App 里塞一个 QuickJS，把那段 JS 跑起来现算签名——只有登录那一下开 WebView，之后全部直连接口。这条路走得通，说明 web 端的门槛还没有到不可逾越。</p>
+<p>但 App 端就是另一回事了。</p>
+<p>抖音 App 的请求头上有 <code>X-Gorgon</code>、<code>X-Khronos</code>、<code>X-Argus</code>、<code>X-Ladon</code> 这一串，算法全在 native 的 so 里，混淆之外还有虚拟化保护，密钥和版本由服务端下发。你要复刻，等于要逆向一整个加固过的二进制，还得跟着它每次更新重来一遍。</p>
+<p>更狠的是设备体系。抖音给每台设备一个稳定的身份：<code>device_id</code>、<code>install_id</code>、<code>iid</code>、<code>ttwid</code>，一机一档，跨账号关联。</p>
+<p>这带来一个很直接的后果：<strong>封号会连带封设备。</strong> 小红书上换个号还能继续，抖音上可能整台机器都被标记。</p>
+<p>至于为什么抖音愿意在这上面砸这么多资源，道理也不复杂：</p>
+<ul>
+<li><strong>钱多</strong>。电商、直播、打赏，一条黑色产业链的利润足够养活专门的对抗团队</li>
+<li><strong>黑产规模大</strong>。刷量、批量养号、搬运，抖音是主战场，风控团队的 KPI 就摆在那儿</li>
+<li><strong>有设备抓手</strong>。别的平台只能看行为，抖音还能认机器，识别成本低得多</li>
+</ul>
+<p>所以它敢做一件小红书不敢做的事：<strong>把 web 端功能阉割掉，动不动就跳 App。</strong> 攻击面越小，越好守。这也解释了为什么你在网页版刷抖音，刷着刷着就被弹去下载 App 了。</p>
+<p>一句话对比：<strong>小红书是锁天天换，抖音是锁天天换、还认人、还连坐。</strong></p>
 <h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>把整条链路压成一句话：</p>
 <p><strong>它不是把网页装进 App，也不是在谁的服务器上跑网页，而是在你的手机上跑一次真网页拿到签名种子，之后本地重算签名、直连接口，用一个「自称是 Windows 电脑」的身份把 JSON 取回来自己画。</strong></p>
-<p>想拦住它的唯一办法，是让签名和环境绑得更死、变得更快——这也是小红书一直在做的事。</p>
+<p>想拦住它的唯一办法，是让签名和环境绑得更死、变得更快——这是小红书在做的事。</p>
+<p>而抖音给出了这道题的下一档答案：除了让签名更难算，还要让「你是谁」这件事本身变得可追踪、可连坐。</p>
 <h2 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h2><ul>
 <li><a href="https://qiuyinlan.github.io/2026/11/05/HTTPS-%E5%8A%A0%E5%AF%86%E8%BE%B9%E7%95%8C%E4%B8%8E%E8%BD%AC%E5%8F%91%E8%B7%AF%E5%BE%84/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>HTTPS 的加密边界与转发路径</a></li>
 <li><a href="https://qiuyinlan.github.io/categories/%E5%85%B4%E8%B6%A3/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>兴趣分类下的其他文章</a></li>
