@@ -42,7 +42,7 @@
 <meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
 <meta property="article:author" content="Qiu Yinlan" data-stellar-page-meta="">
 <meta property="article:published_time" content="2026-11-08T13:00:00.000Z" data-stellar-page-meta="">
-<meta property="article:modified_time" content="2026-11-19T04:43:22.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-07T11:47:17.000Z" data-stellar-page-meta="">
 <meta property="article:tag" content="agent" data-stellar-page-meta="">
 <meta property="article:tag" content="go" data-stellar-page-meta="">
 <meta name="twitter:card" content="summary" data-stellar-page-meta=""><meta name="twitter:title" content="Agent 架构、Eino 内部机制与多 Agent 编排" data-stellar-page-meta="">
@@ -62,7 +62,7 @@
 
   
 
-  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-11-08T21:00:00+08:00","dateModified":"2026-11-19T12:43:22+08:00","datePublished":"2026-11-08T21:00:00+08:00","description":"零、主干速查（先看这个）流程 A：Eino ReAct 一次往返（谁发起、谁执行）1234567① Go 进程发请求（messages + 11 个工具 schema）② 模型返回 tool_calls（只输出 JSON，不执行任何东西）③ Eino ReAct 解析成 schema.Message④ ToolsNode 按 name 查索引（tool_node.go），查不到就报错⑤ 执行...","headline":"Agent 架构、Eino 内部机制与多 Agent 编排","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/11/08/Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/11/08/Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"agent, go","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-11-08T21:00:00+08:00","dateModified":"2026-12-07T19:47:17+08:00","datePublished":"2026-11-08T21:00:00+08:00","description":"零、主干速查（先看这个）流程 A：Eino ReAct 一次往返（谁发起、谁执行）1234567① Go 进程发请求（messages + 11 个工具 schema）② 模型返回 tool_calls（只输出 JSON，不执行任何东西）③ Eino ReAct 解析成 schema.Message④ ToolsNode 按 name 查索引（tool_node.go），查不到就报错⑤ 执行...","headline":"Agent 架构、Eino 内部机制与多 Agent 编排","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/11/08/Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/11/08/Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"agent, go","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
   <link rel="stylesheet" href="/css/toc-float.css?v=20261117">
 <link rel="stylesheet" href="/css/card-style.css?v=20261117">
 
@@ -198,6 +198,24 @@
     </div>
   
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;08&#x2F;Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92&#x2F;" title="Agent 架构、Eino 内部机制与多 Agent 编排">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Agent 架构、Eino 内部机制与多 Agent 编排</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
   
     
 <a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;Clash-%E5%92%8C-Tailscale-%E9%83%BD%E6%98%AF-VPN-%E4%BD%86%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B&#x2F;" title="Clash 和 Tailscale 都是 VPN？——一个是借道，一个是组网">
@@ -361,24 +379,6 @@
 </a>
 
   
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;19&#x2F;Redis%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0&#x2F;" title="Redis 学习笔记">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">R</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Redis 学习笔记</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -409,7 +409,7 @@
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/pilot/">pilot</a>
 </div></div><div class="meta-row">
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-08T13:00:00.000Z">2026-11-08</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-19T04:43:22.000Z">2026-11-19</time></span></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-08T13:00:00.000Z">2026-11-08</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-07T11:47:17.000Z">2026-12-07</time></span></div>
 </div></div>
     
     <div class="bottom only-title">
@@ -908,23 +908,134 @@
 </tr>
 </tbody></table></div>
 <p><strong>边界</strong>：壳在 <code>internal/ai/agent</code> + <code>tools</code> + <code>prompt</code>；芯是 <code>models.NewMainChatModel</code>（qwen-plus）。</p>
-<p><strong>待补（只列标题，讲一题填一题）</strong></p>
+<h3 id="H2-你的-harness-和-DeepSeek-那套有什么区别，优势在哪，为什么做"><a href="#H2-你的-harness-和-DeepSeek-那套有什么区别，优势在哪，为什么做" class="headerlink" title="H2. 你的 harness 和 DeepSeek 那套有什么区别，优势在哪，为什么做"></a>H2. 你的 harness 和 DeepSeek 那套有什么区别，优势在哪，为什么做</h3><p>一句话：规模化的通用壳 vs 垂直场景的壳，取舍是拿通用性换可预测性。</p>
+<p>通用 harness（模型厂那类）目标是不绑定模型、不绑定任务：工具是 bash/文件/浏览器这种万能工具，上下文策略通用，循环和停止条件通用，方便跑任意任务和任意评测。</p>
+<p>pilot 反过来做，三个差异：</p>
+<ol>
+<li><strong>工具不通用</strong>：就 11 个，可观测 6 / 知识 1 / 代码 2 / 通用 2，schema 固定、参数前置校验，模型没有「随手执行命令」的能力——事故面小。</li>
+<li><strong>上下文不是塞历史</strong>：走运维三段装配（系统规则 + history + 检索文档），知识从 ES 检，检不到必须显式交代缺口，不许编。</li>
+<li><strong>循环不是开放式 ReAct</strong>：<code>MaxStep 25</code> 硬上限 + 单轮内交付规则 + 失败 fallback，最坏步数和成本有界。</li>
+</ol>
+<p>为什么做：运维场景两个硬约束——数据源私有（指标/日志/知识库形态只有我们知道），动作必须可控（不能让它自己执行变更）。通用壳在这两点上要么接不进来，要么太危险。</p>
+<p>优势一句话：延迟、成本、故障面都有上界，评测能固定下来。</p>
+<h3 id="H3-怎么判断一个任务是否完成？只能人工吗"><a href="#H3-怎么判断一个任务是否完成？只能人工吗" class="headerlink" title="H3. 怎么判断一个任务是否完成？只能人工吗"></a>H3. 怎么判断一个任务是否完成？只能人工吗</h3><p>一句话：分三层——结构终止、结果自校验、离线评测，人工只在最后抽样。</p>
+<ol>
+<li><strong>结构终止（机器，每轮都跑）</strong>：模型不再请求工具、输出正文，循环就结束；兜底是 <code>MaxStep 25</code> 用完。这一层只保证「停了」，不保证「做完了」。</li>
+<li><strong>结果自校验（机器）</strong>：<code>Result</code> 结构里 <code>Answer</code> 必须非空；<code>Steps</code> 要有终态；数据不足时必须填 <code>Limitations</code>——「老实说没查到」是被结构强制的，不是靠模型自觉。</li>
+<li><strong>证据校验（机器）</strong>：<code>Findings</code> 里每条结论要挂到具体证据（告警/指标/日志来源），没证据的结论判不合格。</li>
+<li><strong>离线评测（人工抽检）</strong>：跑带标注的样本集，自动比对关键结论与必需证据，人工只抽一部分复核，算命中率和错误类型分布。</li>
+</ol>
+<p>所以答案是：任务「停了」靠结构，「做完了」靠证据校验，「做得好不好」靠评测集。人工不参与在线判断。</p>
+<h3 id="H4-这个-harness-系统用了哪些指标"><a href="#H4-这个-harness-系统用了哪些指标" class="headerlink" title="H4. 这个 harness 系统用了哪些指标"></a>H4. 这个 harness 系统用了哪些指标</h3><p>一句话：三类——模型侧、系统侧、业务侧，缺一类就有盲区。</p>
+<ol>
+<li><strong>模型侧</strong>：首 token 延迟、端到端延迟、每轮输入/输出 token、工具调用轮数、模型调用失败率与重试次数。</li>
+<li><strong>系统侧</strong>：QPS、P95/P99 延迟、错误率（4xx/5xx）、工具调用成功率、超时率、单次请求的并发 goroutine 数。</li>
+<li><strong>业务侧</strong>：答案采纳率/人工评分、<code>Limitations</code> 触发率（说明数据链路有缺口）、问题分类分布（分诊命中 vs 兜底）、平均排障耗时对比人工。</li>
+</ol>
+<p>pilot 里有 <code>observability.Runtime</code> + <code>DataCollector</code> 在每个工具上埋点，trace 落盘；系统指标走 Prometheus 拉取，不自己采集。</p>
+<h3 id="H5-长程任务如何恢复？如何数据一致"><a href="#H5-长程任务如何恢复？如何数据一致" class="headerlink" title="H5. 长程任务如何恢复？如何数据一致"></a>H5. 长程任务如何恢复？如何数据一致</h3><p>一句话：把「执行到哪一步」变成落盘的状态，恢复就是重放，一致性靠幂等键。</p>
+<ol>
+<li><strong>状态外置</strong>：每步结束把 <code>{taskID, 已完成步骤, 中间结论, 工具调用记录}</code> 写成 checkpoint（pilot 现在是 session 内存 + trace 落盘，云端要换 DB/Redis；这是设计建议，当前未实现）。</li>
+<li><strong>恢复即重放</strong>：进程重启后按 taskID 读 checkpoint，已完成步骤直接跳过，从下一步继续，不用从头调模型。</li>
+<li><strong>工具幂等</strong>：只读工具（查告警/指标）天然幂等，重放无害；有副作用的操作（改配置、执行脚本）必须带幂等键（可用 <code>toolCallID</code>），重复请求直接返回上次结果。</li>
+<li><strong>输出幂等</strong>：同一个 taskID 只落一次最终结果，防止重复写库/重复通知。</li>
+<li><strong>失败分类</strong>：可重试（超时、限流）和不可重试（参数错、无权限）分开处理，避免无限重放。</li>
+</ol>
+<h3 id="H6-你这个看着像-workflow，agent-有什么用"><a href="#H6-你这个看着像-workflow，agent-有什么用" class="headerlink" title="H6. 你这个看着像 workflow，agent 有什么用"></a>H6. 你这个看着像 workflow，agent 有什么用</h3><p>一句话：区别不在有没有多个 Agent，而在「下一步由谁决定」——固定分支是 workflow，模型按观察结果决定是 agent。</p>
+<p>pilot 是混合体，故意这么设计：</p>
 <ul>
-<li>H2 你的 harness 和 DeepSeek 那套的区别、优势、为什么做</li>
-<li>H3 怎么判断一个任务是否完成，只能人工吗</li>
-<li>H4 这个 harness 系统用了哪些指标</li>
-<li>H5 长程任务如何恢复、如何数据一致</li>
-<li>H6 看着像 workflow，agent 有什么用</li>
-<li>H7 如何构建数据集来测试、观察什么、怎么判断</li>
-<li>H8 上线云端后云端挂了怎么继续任务、状态怎么一致</li>
-<li>H9 各阶段延迟是多少、怎么降</li>
-<li>H10 QPS 500 要撑到 800，怎么设计</li>
-<li>H11 用户不愿意用你提供的 MCP 工具，可能有哪些原因</li>
-<li>H12 单机系统多用户访问怎么处理</li>
-<li>H13 怎么提高 agent 系统的并发数</li>
-<li>H14 你做过哪些 agent 业务项目、怎么满足客户需求</li>
-<li>H15 对 agent 常用推理框架的认识</li>
+<li><strong>外层是 workflow</strong>：<code>routing.go</code> 用服务名正则 + 三层关键词表把 query 分诊成 <code>Plan</code>，然后固定两路并发（Evidence / Knowledge），按 <code>roleOrder</code> 排序，<code>Synthesizer</code> 做一次汇总。这部分代码编排，可预测、可测、有硬上限。</li>
+<li><strong>内层是 agent</strong>：单 Agent 里是真正的 ReAct 循环——模型看工具结果决定下一次查什么，可能查三轮也可能一轮就出结论，路径不预设。</li>
 </ul>
+<p>agent 的价值就在内层：运维排障的查询路径没法穷举（「为什么慢」可能要先看指标再看日志再看某个下游链路），只能让模型按观察结果决定。workflow 的价值在外层：分诊和收敛不该交给模型，交了就不可预测。</p>
+<p>一句话收口：规则负责确定的那半，模型负责开放的那半。</p>
+<h3 id="H7-如何构建数据集来测试？观察哪些？怎么判断"><a href="#H7-如何构建数据集来测试？观察哪些？怎么判断" class="headerlink" title="H7. 如何构建数据集来测试？观察哪些？怎么判断"></a>H7. 如何构建数据集来测试？观察哪些？怎么判断</h3><p>一句话：样本靠故障注入造，标注靠人，判断靠「结论 + 证据 + 缺口交代」三项。</p>
+<ol>
+<li><strong>造样本</strong>：<code>ops/fault.sh</code> 注入 cpu / mem / disk / io / hang 五类故障，同时把当时的告警、指标、日志抓下来，形成一条「输入 query + 真实故障类型 + 现场数据」的样本；再补历史告警/工单回放、人工构造的边界样本（无数据、数据矛盾、注入攻击文本）。</li>
+<li><strong>标注</strong>：这条样本的期望结论（如「磁盘 IO 打满」）+ 必须引用的证据项（哪条告警、哪个指标）。</li>
+<li><strong>观察什么</strong>：结论是否正确、是否引用了真实数据（不是编的）、数据不足时有没有填 <code>Limitations</code>、轮数与延迟、token 成本。</li>
+<li><strong>判断</strong>：先自动判（关键词/证据 ID 匹配 + 结构校验），再人工抽样复核，输出命中率与错误分类（查错方向 / 编造数据 / 该说没说）。</li>
+</ol>
+<h3 id="H8-上线云端，云端挂了怎么继续任务？状态怎么一致"><a href="#H8-上线云端，云端挂了怎么继续任务？状态怎么一致" class="headerlink" title="H8. 上线云端，云端挂了怎么继续任务？状态怎么一致"></a>H8. 上线云端，云端挂了怎么继续任务？状态怎么一致</h3><p>一句话：worker 无状态、状态进外部存储、任务进队列，靠 lease + 幂等重放接上。</p>
+<ol>
+<li><strong>提交与执行分离</strong>：接口只做鉴权和入队，返回 taskID；worker 从队列取任务执行。挂掉的只是 worker，任务不丢。</li>
+<li><strong>状态外置</strong>：session、已完成步骤、中间结论写 Redis/DB；worker 进程里不留唯一副本。</li>
+<li><strong>lease + 心跳</strong>：worker 领取任务时拿一个带 TTL 的 lease，定期续租；进程挂了 lease 过期，任务自动重新入队，由别的 worker 接手。</li>
+<li><strong>幂等重放</strong>：用 taskID + 步骤号做幂等键，已完成的步骤不重做；有副作用的工具调用带幂等键去重。</li>
+<li><strong>结果兜底</strong>：最终结果按 taskID 只落一次，重复完成直接覆盖/忽略。</li>
+</ol>
+<p>一致性口径：<strong>至少一次执行 + 幂等去重</strong>，不追求「恰好一次」——分布式下做不到，也没必要。</p>
+<h3 id="H9-各阶段延迟是多少？怎么降"><a href="#H9-各阶段延迟是多少？怎么降" class="headerlink" title="H9. 各阶段延迟是多少？怎么降"></a>H9. 各阶段延迟是多少？怎么降</h3><p>一句话：把一次请求拆成四段量，瓶颈几乎总在模型和水位最高的那个工具。</p>
+<p>分段：排队 → 上下文装配（ES 检索，几十 ms 量级）→ 模型（首 token + 生成，轮数 × 每轮）→ 工具执行（Prometheus 查询，百 ms 到几秒，看查询范围）。</p>
+<p>降低手段，按收益排序：</p>
+<ol>
+<li><strong>并行</strong>：pilot 的 Evidence / Knowledge 两路并发，串行改并行直接砍一半。</li>
+<li><strong>减轮数</strong>：<code>MaxStep</code> 收紧、提示词要求单轮交付、把多个查询合并成一个工具调用（一次拉多指标）。</li>
+<li><strong>缓存</strong>：知识检索结果缓存、指标查询按 (query, step) 缓存几秒，避免同一轮重复打 Prometheus。</li>
+<li><strong>压上下文</strong>：history 截断/摘要，只留最近几轮；检索只取 top-k。</li>
+<li><strong>流式</strong>：首 token 先吐，感知延迟降下来（总延迟不变但用户不等）。</li>
+<li><strong>分级模型</strong>：分诊用小模型，汇总用大模型。</li>
+<li><strong>超时与降级</strong>：工具超时走部分结果 + 在 <code>Limitations</code> 里写明，别让一个慢查询拖死整轮。</li>
+</ol>
+<h3 id="H10-假设-QPS-500，怎么设计提升到-800"><a href="#H10-假设-QPS-500，怎么设计提升到-800" class="headerlink" title="H10. 假设 QPS 500，怎么设计提升到 800"></a>H10. 假设 QPS 500，怎么设计提升到 800</h3><p>一句话：先量瓶颈，再决定扩容还是削峰——agent 系统的瓶颈通常不在业务代码，在模型配额和外部查询。</p>
+<ol>
+<li><strong>定位</strong>：看哪一段的 P95 先撞墙——模型 API 的 RPM/TPM 配额、Prometheus 查询耗时、单机 goroutine/连接数、DB。</li>
+<li><strong>异步化</strong>：请求变成提交任务 + 查进度（SSE/轮询），同步占用的连接从「秒级」变「毫秒级」，同样的机器能扛更多在途请求。</li>
+<li><strong>无状态水平扩容</strong>：worker 加副本，状态外置，按队列长度做 HPA。</li>
+<li><strong>削峰与缓存</strong>：同一 query 的结果缓存（运维场景重复提问很多）；热门指标预取。</li>
+<li><strong>限流降级</strong>：按用户配额限流，超限排队或降级到小模型/模板答案，保住整体不被拖死。</li>
+<li><strong>减少每请求模型调用数</strong>：合并 prompt、结构化输出，把 N 轮变 1 轮。</li>
+</ol>
+<p>500 → 800 是 1.6 倍，通常不需要重写架构，异步化 + 缓存 + 加副本就够。</p>
+<h3 id="H11-用户不愿意用你提供的-MCP-工具，可能有哪些原因"><a href="#H11-用户不愿意用你提供的-MCP-工具，可能有哪些原因" class="headerlink" title="H11. 用户不愿意用你提供的 MCP 工具，可能有哪些原因"></a>H11. 用户不愿意用你提供的 MCP 工具，可能有哪些原因</h3><p>一句话：不是「不想用」，是「不敢用 / 用不动 / 看不出好处」。</p>
+<ol>
+<li><strong>描述太差</strong>：名字含糊、参数没说清、没有示例，模型和人都不知道什么时候该调它。</li>
+<li><strong>不敢用</strong>：权限过大、不知道会改什么、出问题不可回滚、没有 dry-run。</li>
+<li><strong>用不动</strong>：一次调用太慢，输出太长把上下文塞爆；认证麻烦（要单独配 token）。</li>
+<li><strong>数据出域</strong>：工具要把内部数据发到外部服务，合规过不了。</li>
+<li><strong>失败体验差</strong>：报错没有指导、静默失败、返回结构不稳定，调用方没法重试。</li>
+<li><strong>替代品更好</strong>：已经有原生集成/CLI，多一层 MCP 只是多一个故障点。</li>
+<li><strong>没有收益说明</strong>：不知道用了它能省多少时间，自然不会切换。</li>
+</ol>
+<p>改法：把工具描述写成「什么时候用 + 参数示例 + 返回长什么样」，加权限分级和 dry-run，输出做截断与摘要，先做只读工具建立信任。</p>
+<h3 id="H12-单机系统，多用户来访问怎么处理"><a href="#H12-单机系统，多用户来访问怎么处理" class="headerlink" title="H12. 单机系统，多用户来访问怎么处理"></a>H12. 单机系统，多用户来访问怎么处理</h3><p>一句话：先做隔离，再做限流，最后才是共享资源池。</p>
+<ol>
+<li><strong>会话隔离</strong>：<code>UserID + SessionID</code> 作为 key，每个会话独立的 history 与中间状态，绝不共用全局变量。</li>
+<li><strong>并发控制</strong>：同一会话内串行（避免上下文交叉），不同会话之间并发；全局 worker pool 设上限，超出排队。</li>
+<li><strong>公平调度</strong>：FIFO + 用户级配额，防止一个大户把队列占满。</li>
+<li><strong>资源复用</strong>：LLM HTTP 连接池、ES/Prometheus 客户端复用，别每请求新建。</li>
+<li><strong>超时与取消</strong>：<code>ctx</code> 一路传下去，用户断开或超时立刻取消下游工具调用，不然 goroutine 会堆积。</li>
+<li><strong>状态迁移</strong>：单机时状态可以放内存，多用户/多实例就必须外置——这是后面要改的第一件事。</li>
+</ol>
+<h3 id="H13-怎么提高-agent-系统的并发数"><a href="#H13-怎么提高-agent-系统的并发数" class="headerlink" title="H13. 怎么提高 agent 系统的并发数"></a>H13. 怎么提高 agent 系统的并发数</h3><p>一句话：并发数 = 在途请求数，取决于最慢那段的容量；提高并发就是让慢段不占线程。</p>
+<ol>
+<li><strong>异步任务化</strong>：请求返回 taskID，执行在后台，连接不挂在慢调用上。</li>
+<li><strong>IO 密集靠协程</strong>：Go 里一个请求几个 goroutine 是正常的，别用线程模型思维限死自己；要限的是下游配额，不是 goroutine 数。</li>
+<li><strong>减少下游调用次数</strong>：合并工具查询、批量拉指标、缓存检索结果——每减少一次外部调用，并发能力直接上升。</li>
+<li><strong>连接池与超时</strong>：池大小对齐下游配额，超时严格，避免慢调用占满池子。</li>
+<li><strong>限流保护</strong>：入口限流 + 下游限流，宁可排队也别打爆 Prometheus 或模型 API。</li>
+<li><strong>水平扩容</strong>：无状态 + 队列，加机器是最后也是最稳的一招。</li>
+</ol>
+<h3 id="H14-说说你做过的-agent-业务项目，怎么满足客户需求"><a href="#H14-说说你做过的-agent-业务项目，怎么满足客户需求" class="headerlink" title="H14. 说说你做过的 agent 业务项目，怎么满足客户需求"></a>H14. 说说你做过的 agent 业务项目，怎么满足客户需求</h3><p>一句话：pilot 是 AIOps 排障助手，把「人工翻四个系统」变成「一次提问拿结论 + 证据 + 缺口」。</p>
+<p>流程：用户问「订单服务为什么变慢」→ 分诊识别成故障类 + 服务名 → 两路并发（可观测查告警/指标/日志/链路，知识库查历史方案）→ 汇总成结论。</p>
+<p>满足需求靠四条硬约束，而不是靠模型聪明：</p>
+<ol>
+<li><strong>结论必须带证据</strong>：<code>Findings</code> 每条挂到具体告警/指标，客户能自己复核。</li>
+<li><strong>必须说缺口</strong>：查不到就填 <code>Limitations</code>，不编——运维场景里编造比不答更贵。</li>
+<li><strong>单轮交付</strong>：不许播报「让我先查一下」，一次给完结论。</li>
+<li><strong>工具面可控</strong>：只有 11 个只读+代码工具，不会误改生产。</li>
+</ol>
+<p>价值口径：把一次排障从「人肉查 4 个系统、10 分钟」压到「一次提问、十几秒出初判」，人只做复核。</p>
+<h3 id="H15-说说你对-agent-常用推理框架的认识"><a href="#H15-说说你对-agent-常用推理框架的认识" class="headerlink" title="H15. 说说你对 agent 常用推理框架的认识"></a>H15. 说说你对 agent 常用推理框架的认识</h3><p>一句话：agent 落地要两层框架，一层解决「模型怎么跑得快」，一层解决「流程怎么控得住」，两者正交。</p>
+<p><strong>推理框架（跑模型）</strong>：vLLM / SGLang 这类，核心手段是 continuous batching、PagedAttention 的 KV cache 管理、prefix caching、PD 分离。它们解决吞吐和显存利用率，跟业务逻辑无关。</p>
+<p><strong>编排框架（跑流程）</strong>：Eino / LangGraph / ADK 这类，核心是「用图或状态机把模型调用、工具调用、分支、循环组织起来」，并提供 checkpoint、中断恢复、流式输出、可观测。pilot 用 Eino：<code>compose.Graph</code> 定义节点和边，<code>react.NewAgent</code> 作为 Lambda 节点挂进去，<code>MaxStep</code> 控循环，<code>observability.Runtime</code> 做埋点。</p>
+<p>选型判断：</p>
+<ul>
+<li>需要断点续跑、人工介入、多 Agent 协作 → 图/状态机类（Eino、LangGraph）</li>
+<li>需要极简、单 Agent 带工具 → 直接手写循环就够，框架是负担</li>
+<li>需要自部署、控成本、控延迟 → 推理框架是必须的，编排框架可选</li>
+</ul>
+<p>一句话收口：推理框架决定上限（吞吐/成本），编排框架决定下限（可控/可查）。</p>
 </article>
 <div class="article-tags slide-up"><a class="tag" href="/tags/agent/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>agent</a><a class="tag" href="/tags/go/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>go</a></div>
 
