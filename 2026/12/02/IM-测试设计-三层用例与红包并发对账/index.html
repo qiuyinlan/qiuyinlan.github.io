@@ -64,7 +64,7 @@
 
   
 
-  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-12-02T22:00:00+08:00","dateModified":"2026-12-02T22:00:00+08:00","datePublished":"2026-12-02T22:00:00+08:00","description":"IM 测试设计：接口、协议、并发三层怎么切一句话本质IM 的测试难点不是”接口返回对不对”，而是三件事：连接是长久的（断了要知道、重连要补齐）、消息是异步的（经过 Kafka，可能丢也可能重）、资源是并发抢的（红包不能超发）。这三件事决定了测试必须分层，每层用不同的工具、不同的断言方式。\n\n一、为什么 IM 不能只测接口一个普通 CRUD 服务，测接口就够了：发请求、看响应、对数据库。\nIM...","headline":"IM 测试设计：接口、协议、并发三层怎么切","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/12/02/IM-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-%E4%B8%89%E5%B1%82%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BA%A2%E5%8C%85%E5%B9%B6%E5%8F%91%E5%AF%B9%E8%B4%A6/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/12/02/IM-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-%E4%B8%89%E5%B1%82%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BA%A2%E5%8C%85%E5%B9%B6%E5%8F%91%E5%AF%B9%E8%B4%A6/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"IM, 测试, WebSocket, 后端","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qiu Yinlan","sameAs":[]},"dateCreated":"2026-12-02T14:00:00+00:00","dateModified":"2026-12-02T14:00:00+00:00","datePublished":"2026-12-02T14:00:00+00:00","description":"IM 测试设计：接口、协议、并发三层怎么切一句话本质IM 的测试难点不是”接口返回对不对”，而是三件事：连接是长久的（断了要知道、重连要补齐）、消息是异步的（经过 Kafka，可能丢也可能重）、资源是并发抢的（红包不能超发）。这三件事决定了测试必须分层，每层用不同的工具、不同的断言方式。\n\n一、为什么 IM 不能只测接口一个普通 CRUD 服务，测接口就够了：发请求、看响应、对数据库。\nIM...","headline":"IM 测试设计：接口、协议、并发三层怎么切","mainEntityOfPage":{"@type":"WebPage","@id":"https://qiuyinlan.github.io/2026/12/02/IM-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-%E4%B8%89%E5%B1%82%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BA%A2%E5%8C%85%E5%B9%B6%E5%8F%91%E5%AF%B9%E8%B4%A6/"},"publisher":{"@type":"Organization","name":"Qiu Yinlan","sameAs":[]},"url":"https://qiuyinlan.github.io/2026/12/02/IM-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-%E4%B8%89%E5%B1%82%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BA%A2%E5%8C%85%E5%B9%B6%E5%8F%91%E5%AF%B9%E8%B4%A6/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"IM, 测试, WebSocket, 后端","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
   <link rel="stylesheet" href="/css/toc-float.css?v=20261117">
 <link rel="stylesheet" href="/css/card-style.css?v=20261117">
 
@@ -202,114 +202,6 @@
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;08&#x2F;Agent-%E6%9E%B6%E6%9E%84-Eino-%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A-Agent-%E7%BC%96%E6%8E%92&#x2F;" title="Agent 架构、Eino 内部机制与多 Agent 编排（含 V2 架构升级）">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">A</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Agent 架构、Eino 内部机制与多 Agent 编排（含 V2 架构升级）</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;Clash-%E5%92%8C-Tailscale-%E9%83%BD%E6%98%AF-VPN-%E4%BD%86%E4%B8%8D%E6%98%AF%E4%B8%80%E5%9B%9E%E4%BA%8B&#x2F;" title="Clash 和 Tailscale 都是 VPN？——一个是借道，一个是组网">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">C</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Clash 和 Tailscale 都是 VPN？——一个是借道，一个是组网</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84&#x2F;" title="第三方小红书客户端是怎么跑起来的：WebView、签名与风控">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">第</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">第三方小红书客户端是怎么跑起来的：WebView、签名与风控</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;04&#x2F;%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E9%9A%BE-%E4%BB%8E%E5%85%8D%E6%8F%90%E5%88%B0%E5%AE%9E%E6%97%B6%E4%B8%AD%E7%BB%A7&#x2F;" title="语音对话为什么这么难：从「免提」到实时中继">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">语</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">语音对话为什么这么难：从「免提」到实时中继</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;03&#x2F;Pilot-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-39%E4%B8%AA%E7%94%A8%E4%BE%8B-%E4%BA%94%E8%B7%B3%E5%B7%A1%E6%A3%80%E4%B8%8E%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%95%B0%E6%8D%AE%E9%97%AD%E7%8E%AF&#x2F;" title="Pilot 测试设计：39 个用例、五跳巡检与端到端数据闭环">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">P</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">Pilot 测试设计：39 个用例、五跳巡检与端到端数据闭环</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;02&#x2F;IM-%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1-%E4%B8%89%E5%B1%82%E7%94%A8%E4%BE%8B%E4%B8%8E%E7%BA%A2%E5%8C%85%E5%B9%B6%E5%8F%91%E5%AF%B9%E8%B4%A6&#x2F;" title="IM 测试设计：接口、协议、并发三层怎么切">
-  
-  
-  <span class="ui-collection__initial" aria-hidden="true">I</span>
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">IM 测试设计：接口、协议、并发三层怎么切</span>
-      
-      
-    </span>
-  
-  
-  
-</a>
-
-  
-    
 <a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;30&#x2F;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E6%B5%8B%E8%AF%95%E5%B2%97%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0%20-%E4%BB%8E%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E5%88%B0%E6%99%BA%E9%A9%BE%E5%9C%BA%E6%99%AF%E5%AE%9E%E6%88%98&#x2F;" title="自动驾驶测试岗学习笔记：从用例设计到智驾场景实战">
   
   
@@ -328,14 +220,86 @@
 
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;30&#x2F;%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%20-%E5%88%86%E7%BA%A7%E6%84%9F%E7%9F%A5%E4%B8%8E%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%8A%80%E6%9C%AF%E5%85%A8%E8%A7%A3&#x2F;" title="自动驾驶：分级、感知、端到端与世界模型">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;03&#x2F;%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E9%9A%BE-%E4%BB%8E%E5%85%8D%E6%8F%90%E5%88%B0%E5%AE%9E%E6%97%B6%E4%B8%AD%E7%BB%A7&#x2F;" title="语音对话为什么这么难：从「免提」到实时中继">
   
   
-  <span class="ui-collection__initial" aria-hidden="true">自</span>
+  <span class="ui-collection__initial" aria-hidden="true">语</span>
   
     <span class="ui-collection__content">
       
-      <span class="ui-collection__title">自动驾驶：分级、感知、端到端与世界模型</span>
+      <span class="ui-collection__title">语音对话为什么这么难：从「免提」到实时中继</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;17&#x2F;%E9%AA%A8%E7%9B%86%E6%97%8B%E8%BD%AC%20-%20%E8%85%B9%E6%96%9C%E8%82%8C%E5%A4%B1%E8%A1%A1&#x2F;" title="骨盆右旋时，腹斜肌到底是怎么失衡的">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">骨</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">骨盆右旋时，腹斜肌到底是怎么失衡的</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;15&#x2F;%E9%AB%8B%E5%85%B3%E8%8A%82%E7%81%B5%E6%B4%BB%E6%80%A7%E8%AE%AD%E7%BB%83&#x2F;" title="髋关节灵活性训练">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">髋</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">髋关节灵活性训练</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;09&#x2F;leetcode-141-linked-list-cycle&#x2F;" title="LeetCode 141. 环形链表：快慢指针为什么必相遇">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">L</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">LeetCode 141. 环形链表：快慢指针为什么必相遇</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;15&#x2F;%E4%B8%80%E4%BA%9B%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF&#x2F;" title="一些正确姿势">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">一</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">一些正确姿势</span>
       
       
     </span>
@@ -364,14 +328,50 @@
 
   
     
-<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;11&#x2F;19&#x2F;IM%20%E9%A1%B9%E7%9B%AE%E6%9E%B6%E6%9E%84%E8%AF%A6%E8%A7%A3%20-5%20%E4%B8%AA%E6%9C%8D%E5%8A%A1%E6%80%8E%E4%B9%88%E5%8D%8F%E4%BD%9C&#x2F;" title="IM 项目架构详解：5 个服务怎么协作">
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2025&#x2F;06&#x2F;01&#x2F;%E5%8D%9A%E5%AE%A2&#x2F;" title="博客">
   
   
-  <span class="ui-collection__initial" aria-hidden="true">I</span>
+  <span class="ui-collection__initial" aria-hidden="true">博</span>
   
     <span class="ui-collection__content">
       
-      <span class="ui-collection__title">IM 项目架构详解：5 个服务怎么协作</span>
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2025&#x2F;06&#x2F;01&#x2F;%E5%8D%9A%E5%AE%A2%E5%A4%B1%E8%B4%A5%E6%97%A5%E8%AE%B0&#x2F;" title="博客失败日记">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">博</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客失败日记</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;2026&#x2F;12&#x2F;03&#x2F;%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B7%91%E8%B5%B7%E6%9D%A5%E7%9A%84&#x2F;" title="第三方小红书客户端是怎么跑起来的：WebView、签名与风控">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">第</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">第三方小红书客户端是怎么跑起来的：WebView、签名与风控</span>
       
       
     </span>
@@ -801,7 +801,7 @@
 <li><a href="https://qiuyinlan.github.io/2026/11/19/Redis%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Redis 学习笔记</a></li>
 </ul>
 </article>
-<div class="article-tags slide-up"><a class="tag" href="/tags/IM/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>IM</a><a class="tag" href="/tags/%E6%B5%8B%E8%AF%95/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>测试</a><a class="tag" href="/tags/WebSocket/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>WebSocket</a><a class="tag" href="/tags/%E5%90%8E%E7%AB%AF/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>后端</a></div>
+<div class="article-tags slide-up"><a class="tag" href="/tags/IM/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>IM</a><a class="tag" href="/tags/%E5%90%8E%E7%AB%AF/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>后端</a><a class="tag" href="/tags/%E6%B5%8B%E8%AF%95/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>测试</a><a class="tag" href="/tags/WebSocket/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>WebSocket</a></div>
 
 
   <div class="article-share slide-up" id="share">
